@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="디어리 Dearly for hair">
 <meta property="og:title" content="디어리 | 대흥역·신촌 1:1 프라이빗 모발케어 미용실">
-<meta property="og:description" content=" 경의선숲길 옆 1인 프라이빗 미용실. 헤드스파·두피클리닉·볼륨매직·염색, 대표원장이 1:1로 진행합니다.">
+<meta property="og:description" content="경의선숲길 옆 1인 프라이빗 미용실. 헤드스파·두피클리닉·볼륨매직·염색, 대표원장이 1:1로 진행합니다.">
 <meta property="og:image" content="images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -256,11 +256,12 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .rcard p{font-size:15px;line-height:1.75}
 .rcard .cap{margin-top:auto}
 .rev-src{margin-top:var(--s3);text-align:right}
-.yt{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line)}
+.yt{margin:0}
+.yt-foot{margin-top:var(--s3);text-align:center}
 .yt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
 .yt-head .title{margin-top:4px}
 .yt-more{font-size:14px;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-.yt-row{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:var(--s2)}
+.yt-row{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:var(--s2);justify-content:center}
 .yt-card{display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:border-color .15s}
 .yt-card:hover{border-color:var(--ink)}
 .yt-thumb{position:relative;aspect-ratio:9/16;background:#0f1412;overflow:hidden}
@@ -399,11 +400,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 
 /* ---------- floating bar (mobile) ---------- */
 .fbar{display:none}
-.m-only{display:none}
-.notice summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:default}
-.notice summary::-webkit-details-marker{display:none}
-.notice summary .chev-s{display:none}
-.notice h3{margin:0}
 
 /* no scroll-reveal: content is visible immediately */
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
@@ -451,10 +447,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .hint{margin-top:var(--s4);padding:12px var(--s2);font-size:14px;gap:10px}
   .hint .arr-t{display:none}
 
-  .concerns{grid-template-columns:1fr;gap:6px}
-  .concerns li{padding:11px 16px;font-size:15px;gap:10px;line-height:1.4}
-  .concerns li svg{width:18px;height:18px}
-  .q-lead{margin:var(--s4) 0 var(--s2)}
+  .concerns{grid-template-columns:1fr;gap:var(--s1)}
   .why-grid{grid-template-columns:1fr}
   .why-card{padding:var(--s3)}
 
@@ -482,8 +475,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .rgrid::-webkit-scrollbar{display:none}
   .rcard{flex:0 0 82%;scroll-snap-align:start}
   .rev-dots{display:flex}
-  .yt{margin-top:var(--s5);padding-top:var(--s4)}
-  .yt-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+  .yt-row{display:flex;justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
   .yt-row::-webkit-scrollbar{display:none}
   .yt-card{flex:0 0 58%;scroll-snap-align:start}
   .yt-dots{display:flex}
@@ -521,23 +513,9 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .foot-in{flex-direction:column;align-items:flex-start;gap:var(--s2)}
   .foot-in .links{margin-left:0}
 
-  /* page layout: one-screen pages fill the phone's real height, content centered,
-     bottom space reserved for the floating bar */
-  .pg{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:var(--s4);padding-bottom:104px}
-  .pg-tall{min-height:0;display:block}
-  .pg > *{min-width:0;width:100%}
-  .pg-pair > .chapter{padding:0 20px var(--s3)}
-  .pg-pair > section{padding:0}
-  .pg-pair > section.intro{padding-top:0}
-  .pg.about,.pg.closing{padding-top:var(--s4)!important}
-  .step .arch{max-height:46svh;aspect-ratio:auto;height:46svh}
-  .pg-step{padding-left:0;padding-right:0}
-  #guarantee.pg{padding-left:0;padding-right:0}
   /* floating bar: same button system, equal height, one accent */
   .fbar{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
   .fbar .btn{pointer-events:auto}
-  .fbar::before{content:"";position:absolute;left:0;right:0;top:-32px;bottom:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(to bottom,rgba(var(--fade,255,255,255),0),rgba(var(--fade,255,255,255),.96) 45%,rgb(var(--fade,255,255,255)))}
   .fbar{transition:transform .25s ease,opacity .25s ease}
   .fbar.is-off{transform:translateY(110%);opacity:0}
   .fbar.is-off .btn{pointer-events:none}
@@ -545,130 +523,31 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .fbar .call{padding:0}
   body{padding-bottom:80px}
 }
-@media (max-width:768px) and (max-height:780px){
-  .about .sec-head .body{font-size:14px;margin-top:12px}
-  .q-lead{margin:var(--s3) 0 12px;font-size:17px}
-  .concerns li{padding:10px 14px}
+
+/* rooms: the whole section fits one phone screen above the floating buttons */
+@media (max-width:768px){
+  .rooms-sec{padding:20px 0 24px}
+  .rooms-sec .sec-head{margin-bottom:14px}
+  .rooms-sec .rooms{gap:10px}
+  .rooms-sec .room .ph{aspect-ratio:auto;height:clamp(110px,calc((100svh - 500px) / 2),450px)}
+  .rooms-sec .room-info{padding:10px 18px 11px}
+  .rooms-sec .room .title{margin-top:0;font-size:17px;line-height:1.4}
+  .rooms-sec .room .body{margin-top:2px;font-size:14px;line-height:1.5}
+  .rooms-sec .room .go{margin-top:6px;font-size:14px}
+  .rooms-sec .rooms-note{margin-top:10px}
 }
 
-/* ===== mobile: every page fits above the floating buttons ===== */
+
+/* intro type hierarchy: headline > tagline > story */
+.intro .display + .lead{margin-top:var(--s3)}
+.intro .lead{font-weight:500;color:#3a3632;letter-spacing:-.01em}
+.intro .lead b{font-weight:700;color:var(--ink)}
+.intro .intro-body{position:relative;margin-top:var(--s3);padding-top:var(--s3);font-size:15px;line-height:1.75;color:var(--muted)}
+.intro .intro-body::before{content:"";position:absolute;top:0;left:0;width:32px;height:1px;background:var(--line)}
 @media (max-width:768px){
-  .m-only{display:block}
-  .d-only{display:none}
-  /* chapters: one compact row */
-  .chapter{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:left;max-width:var(--wrap);margin:0 auto}
-  .pg-pair > .chapter{padding:0 20px var(--s3)}
-  .chapter .num{grid-row:span 2;font-size:44px}
-  .chapter .title{margin:0;font-size:17px}
-  .chapter .cap{margin:0}
-  /* intro: quotes become one swipe row */
-  .intro .quotes{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none;gap:8px}
-  .intro .quotes::-webkit-scrollbar{display:none}
-  .intro .quote{flex:0 0 78%;scroll-snap-align:start;padding:14px 16px;font-size:14px}
-  .intro .lead{margin-top:var(--s2)}
-  .intro .hint{margin-top:var(--s3)}
-  .intro-grid{gap:var(--s3)}
-  /* why */
-  .why-card{padding:18px 20px}
-  .why-card .title{font-size:16px}
-  .why-card .body{font-size:14px}
-  .so{margin-top:var(--s3);font-size:16px}
-  .why-grid{gap:10px}
-  /* process: title page + one page per step */
-  #process{padding:0}
-  .pg-title{margin:0 auto}
-  .step .arch{height:42svh;max-height:none;aspect-ratio:auto}
-  .step-text .display{font-size:22px}
-  .step-text .body{font-size:14px;margin-top:12px}
-  .chips{margin-top:12px}
-  .step-note{margin-top:12px;padding-top:12px}
-  .steps-list{gap:0}
-  /* guarantee */
-  .badge{width:104px;height:104px}.badge strong{font-size:36px}.badge small{font-size:9px}
-  .guarantee{padding:var(--s4) 20px;gap:var(--s2)}
-  .guarantee .lead{font-size:16px}
-  .guarantee .body{font-size:14px}
-  .guarantee .cap{margin-top:var(--s2);font-size:12px}
-  /* cases */
-  .case .ba{aspect-ratio:auto;height:31svh}
-  .case{padding:10px 10px 16px}
-  .case figcaption{padding:12px 6px 0}
-  .case figcaption .cap{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  span.m-only{display:inline}
-  #style .sec-head{margin-bottom:var(--s2)}
-  .swipe-tip{margin-top:10px}
-  .disclaimer{margin-top:var(--s2);font-size:12px}
-  .cases-dots{margin-top:12px}
-  /* reviews + youtube as two pages */
-  #review{padding:0}
-  .rev-page,.yt{padding-left:0;padding-right:0}
-  .rev-head{margin-bottom:var(--s3)}
-  .yt{margin-top:0;border-top:0}
-  .yt-card{flex:0 0 48%}
-  /* menu: tabs hidden (part headers act as tabs), parts start collapsed */
-  .seg{display:none}
-  .parts{gap:10px}
-  .part-head{padding:14px 48px 14px 20px}
-  .menu-hint{margin-top:var(--s2)}
-  .menu-foot{font-size:12px}
-  #menu .sec-head{margin-bottom:var(--s3)}
-  /* rooms: horizontal compact cards */
-  .room{display:grid;grid-template-columns:38% 1fr;align-items:stretch}
-  .room .ph{aspect-ratio:auto;height:100%;min-height:132px}
-  .room-info{padding:14px 16px}
-  .room .title{font-size:16px}
-  .room .body{font-size:13px;margin-top:4px}
-  .room .go{margin-top:8px;font-size:14px}
-  .rooms{gap:10px}
-  /* booking: compact rows, the whole row is the link */
-  .bgrid{gap:8px}
-  .bcard{position:relative;display:grid;grid-template-columns:40px 1fr 16px;gap:2px 14px;align-items:center;padding:14px 16px}
-  .bcard .ic{grid-row:span 2}
-  .bcard .title{margin:0;font-size:16px}
-  .bcard .body{margin:0;font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  .bcard::after{content:"";grid-column:3;grid-row:1 / span 2;width:8px;height:8px;border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
-  .bcard .btn{position:absolute;inset:0;width:auto;height:auto;margin:0;opacity:0;border-radius:var(--r-card)}
-  .bcard .btn:focus-visible{opacity:1;background:transparent;border:2px solid var(--ink)}
-  .notice{margin-top:12px;padding:14px 20px}
-  .notice summary{cursor:pointer}
-  .notice summary .chev-s{display:block}
-  .notice[open] summary .chev-s{transform:translateY(2px) rotate(-135deg)}
-  /* faq */
-  .faq summary{padding:18px 0}
-  /* visit: info page + directions page */
-  #visit{padding:0}
-  .visit-grid{display:block}
-  .visit-media{display:none}
-  .v-info,.v-way{padding-left:0;padding-right:0}
-  .v-info .sec-head{margin-bottom:var(--s3)}
-  .info dt,.info dd{padding:12px 0}
-  .v-photo{height:24svh;border-radius:var(--r-card);margin-bottom:var(--s3)}
-  .way li{padding:12px 0}
-  .info + .v-title{margin-top:0}
-  /* gift */
-  .gift-box{padding:var(--s4) 18px var(--s3)}
-  .gift-box .title{font-size:19px}
-  .gift-box .off{font-size:24px;margin-top:12px}
-  .gsteps{margin-top:var(--s3)}
-  .gsteps li{padding:14px 16px}
-}
-@media (max-width:768px) and (max-height:780px){
-  .chapter .num{font-size:36px}
-  .intro .display{font-size:24px}
-  .intro .body{font-size:14px}
-  .step .arch{height:36svh}
-  .case .ba{height:26svh}
-  .swipe-tip{display:none!important}
-  .part-head .cap{display:none}
-  .part-head{padding:12px 44px 12px 18px}
-  .gsteps li{padding:12px 14px}
-  .gift-box .sp{display:none}
-  .v-photo{height:18svh}
-  .yt-card{flex:0 0 42%}
-  .gift-box .off{font-size:22px}
-  .gsteps .cap{font-size:12px}
-  .closing .body{font-size:14px}
-  .sec-head .body{font-size:14px}
+  .intro .lead{font-size:16px}
+  .intro .intro-body{font-size:14.5px}
+  .intro .intro-body::before{left:50%;transform:translateX(-50%)}
 }
 </style>
 </head>
@@ -693,7 +572,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </div>
 
 <!-- CHAPTER 01 -->
-<div class="pg pg-pair">
 <div class="chapter">
   <div class="num" aria-hidden="true">01</div>
   <p class="title">이야기의 시작</p>
@@ -706,8 +584,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
       <div >
         <a class="pin" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>마포 프라이빗 헤어클리닉 · 대흥역 6분</a>
         <h1 class="display">부스스함은 잠재우고,<br>꺼진 볼륨은 채우고.</h1>
-        <p class="lead">승무원들이 쉬는 날 몰래 찾는<br>비밀의 헤어클리닉, 디어리.</p>
-        <p class="body">마포 경의선숲길, 나무 사이에 숨은 작은 집. 문을 열면 동화 속 비밀의 정원처럼 오롯이 당신만을 위한 시간이 시작됩니다.</p>
+        <p class="lead">승무원들이 쉬는 날 몰래 찾는<br>비밀의 헤어클리닉, <b>디어리</b>.</p>
+        <p class="body intro-body">마포 경의선숲길, <span class="nw">나무 사이에 숨은 작은 집.</span> <span class="nw">문을 열면</span> <span class="nw">동화 속</span> <span class="nw">비밀의 정원처럼</span> <span class="nw">오롯이 당신만을 위한</span> <span class="nw">시간이 시작됩니다.</span></p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/1709121" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>네이버 예약하기</a>
           <a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>카카오톡 예약</a>
@@ -722,9 +600,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     <a class="hint" href="#gift"><span class="tag">중요</span><span class="txt">끝까지 보시면 <b>숨은 혜택</b>이 있어요</span><span class="arr"><span class="arr-t">혜택 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
   </div>
 </section>
-</div>
 
-<section class="about bg-soft pg" style="padding-top:var(--s6)">
+<section class="about bg-soft" style="padding-top:var(--s6)">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:0">
       <span class="eyebrow">Dear, you</span>
@@ -744,7 +621,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </section>
 
 <!-- CHAPTER 02 -->
-<div class="pg pg-pair">
 <div class="chapter" id="story">
   <div class="num" aria-hidden="true">02</div>
   <p class="title">풀리지 않던 고민</p>
@@ -764,10 +640,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     <p class="so">그래서 디어리는, <b>처음부터 다르게</b> 시작합니다.</p>
   </div>
 </section>
-</div>
 
 <!-- CHAPTER 03 -->
-<div class="pg pg-pair">
 <div class="chapter">
   <div class="num" aria-hidden="true">03</div>
   <p class="title">디어리를 만나는 순간</p>
@@ -788,17 +662,16 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     </div>
   </div>
 </section>
-</div>
 
 <section id="process" class="sec-green">
   <div class="wrap">
-    <div class="sec-head pg pg-title">
+    <div class="sec-head">
       <span class="eyebrow">How we care</span>
       <h2 class="display">디어리에서는 이렇게 시술합니다</h2>
       <p class="body">부스스한 머릿결도, 꺼진 볼륨도 이 네 단계를 거쳐 달라집니다.</p>
     </div>
     <ol class="steps-list">
-      <li class="step pg pg-step">
+      <li class="step">
         <div class="step-media"><div class="ph arch"><img src="images/step1.jpg" alt="원목 테이블이 있는 디어리 상담 공간" loading="lazy"></div></div>
         <div class="step-text">
           <span class="eyebrow">Step 01</span>
@@ -806,7 +679,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
           <p class="body">머리를 만지기 전에, 원하는 스타일과 평소 손질하면서 느꼈던 불편함, 지난 시술 이력까지 충분히 듣습니다.</p>
         </div>
       </li>
-      <li class="step pg pg-step">
+      <li class="step">
         <div class="step-media"><div class="ph arch"><video src="images/step2.mp4" poster="images/step2.jpg" autoplay muted loop playsinline aria-label="대표원장이 태블릿으로 고객님의 모발 상태를 함께 보며 상담하는 모습"></video></div></div>
         <div class="step-text">
           <span class="eyebrow">Step 02</span>
@@ -815,7 +688,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
           <div class="chips"><span>모발</span><span>두피</span><span>관리 습관</span><span>원하는 스타일</span></div>
         </div>
       </li>
-      <li class="step pg pg-step">
+      <li class="step">
         <div class="step-media"><div class="ph arch"><img src="images/step3.jpg" alt="통창 아래 샴푸 의자가 놓인 디어리 1인 프라이빗 룸" loading="lazy"></div></div>
         <div class="step-text">
           <span class="eyebrow">Step 03</span>
@@ -823,7 +696,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
           <p class="body">한 분만을 위한 프라이빗 룸에서, 앉은 자리에서 샴푸부터 케어 · 시술 · 커트까지 모든 시술을 경험하실 수 있도록 집중해 드립니다.</p>
         </div>
       </li>
-      <li class="step pg pg-step">
+      <li class="step">
         <div class="step-media"><div class="ph arch"><img src="images/step4.jpg" alt="Dearly 로고가 찍힌 홈케어 파우치들" loading="lazy"></div></div>
         <div class="step-text">
           <span class="eyebrow">Step 04</span>
@@ -837,7 +710,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </section>
 
 <!-- GUARANTEE -->
-<section id="guarantee" class="pg">
+<section id="guarantee">
   <div class="wrap">
     <div class="guarantee">
       <div class="badge" aria-hidden="true"><strong>20</strong><small>DAYS GUARANTEE</small></div>
@@ -857,7 +730,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </section>
 
 <!-- CHAPTER 04 -->
-<div class="pg pg-pair">
 <div class="chapter">
   <div class="num" aria-hidden="true">04</div>
   <p class="title">달라진 머릿결, 그리고 당신의 차례</p>
@@ -869,8 +741,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     <div class="sec-head">
       <span class="eyebrow">Before &amp; After</span>
       <h2 class="display">디어리의 시술 사례</h2>
-      <p class="body"><span class="d-only">가운데 선을 좌우로 밀어 시술 전과 후를 비교해 보세요.</span><span class="m-only">가운데 선을 밀어 전후를 비교해 보세요.</span></p>
-      <p class="swipe-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>옆으로 넘겨 다른 사례 보기</p>
     </div>
     <div class="cases">
       <figure class="case">
@@ -915,12 +785,10 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     <p class="cap disclaimer">실제 디어리 시술 <span class="nw">사진·영상입니다</span>. 결과는 모발 상태에 따라 개인차가 있을 수 있습니다.</p>
   </div>
 </section>
-</div>
 
 <!-- REVIEWS -->
 <section id="review" class="sec-green">
   <div class="wrap">
-    <div class="rev-page pg">
     <div class="rev-head">
       <div><span class="eyebrow">Voices</span><h2 class="display">Dear 분들이 남겨주신 이야기</h2></div>
       <div class="stats">
@@ -938,12 +806,19 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     </div>
     <div class="cases-dots rev-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="cap rev-src">네이버 플레이스 방문자 리뷰 일부 발췌 · <a href="https://m.place.naver.com/hairshop/2060084943/review/visitor" target="_blank" rel="noopener">전체 리뷰 보기</a></p>
+
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section id="youtube" class="bg-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">YouTube</span>
+      <h2 class="display">영상으로 보는 디어리</h2>
+      <p class="body">머릿결 관리 팁과 시술 이야기를 짧은 영상으로 만나 보세요.</p>
     </div>
-    <div class="yt pg">
-      <div class="yt-head">
-        <div><span class="eyebrow">YouTube</span><h3 class="title">영상으로 보는 디어리</h3></div>
-        <a class="yt-more" href="https://www.youtube.com/@%EC%9E%98%EC%83%9D%EB%B7%B0%EC%9E%85%EB%8B%88%EB%8B%A4/shorts" target="_blank" rel="noopener">채널 보기 <span aria-hidden="true">→</span></a>
-      </div>
+    <div class="yt">
       <div class="yt-row">
         <a class="yt-card" href="https://www.youtube.com/shorts/p119RBzBBDs" target="_blank" rel="noopener">
           <div class="yt-thumb"><img src="https://i.ytimg.com/vi/p119RBzBBDs/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/p119RBzBBDs/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
@@ -959,17 +834,18 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
         </a>
       </div>
       <div class="cases-dots yt-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="yt-foot"><a class="yt-more" href="https://www.youtube.com/@%EC%9E%98%EC%83%9D%EB%B7%B0%EC%9E%85%EB%8B%88%EB%8B%A4/shorts" target="_blank" rel="noopener">유튜브 채널에서 더 보기 <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>
 
 <!-- MENU -->
-<section id="menu" class="pg">
+<section id="menu">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Menu &amp; Price</span>
       <h2 class="display">디어리 시술 메뉴</h2>
-      <p class="body"><span class="d-only">가격 정찰제로 운영합니다. 고민에 맞는 파트를 눌러 바로 확인해 보세요.</span><span class="m-only">가격 정찰제 · 파트를 눌러 메뉴를 확인하세요</span></p>
+      <p class="body">가격 정찰제로 운영합니다. 고민에 맞는 파트를 눌러 바로 확인해 보세요.</p>
     </div>
     <nav class="seg" aria-label="메뉴 파트 바로가기">
       <a href="#menu-perm"><b>펌</b><small>26만 ~ 28만원</small></a>
@@ -1015,7 +891,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </section>
 
 <!-- ROOMS -->
-<section class="bg-soft pg">
+<section class="bg-soft rooms-sec" id="rooms">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Choose your room</span>
@@ -1031,12 +907,12 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
         <div class="room-info"><span class="eyebrow">Room 02</span><h3 class="title">넷플릭스 릴렉스룸</h3><p class="body">좋아하는 영화 한 편, 오직 나를 위해 비워둔 시간</p><span class="go">이 룸으로 예약 <span aria-hidden="true">→</span></span></div>
       </a>
     </div>
-    <p class="cap rooms-note">두 룸 모두 1인 전용이며, 이동 없이 시술이 진행됩니다 · 예약금 10,000원 선결제</p>
+    <p class="cap rooms-note"><span class="nw">두 룸 모두 1인 전용이며,</span> <span class="nw">이동 없이 시술이 진행됩니다</span>&nbsp;· <span class="nw">예약금 10,000원 선결제</span></p>
   </div>
 </section>
 
 <!-- BOOKING -->
-<section id="booking" class="pg">
+<section id="booking">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Reservation</span>
@@ -1049,20 +925,20 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
       <div class="bcard"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><h3 class="title">전화</h3><p class="body">네이버 예약 시간 외를 원하시면 전화 주세요. 시술 중에는 받지 못할 수 있어요.</p><a class="btn btn-secondary" href="tel:050714971253"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>0507-1497-1253</a></div>
       <div class="bcard"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3 class="title">네이버 톡톡</h3><p class="body">시술 전에 궁금한 점이 있다면 메시지로 편하게 남겨 주세요.</p><a class="btn btn-secondary" href="http://talk.naver.com/w8lqj2v?frm=mnmb" target="_blank" rel="noopener">톡톡 문의하기</a></div>
     </div>
-    <details class="notice" open>
-      <summary><h3>방문 전 안내</h3><span class="chev-s" aria-hidden="true"></span></summary>
+    <div class="notice">
+      <h3>방문 전 안내</h3>
       <ul>
         <li>예약 시간보다 늦으시면 다음 예약을 위해 시술 시간이 조정(단축)될 수 있습니다.</li>
         <li>1인 프라이빗 룸으로 운영되어 동반 방문 시에도 같은 룸에 함께 입실하실 수 없습니다.</li>
         <li>반려견 동반이 가능합니다. 예약 메모란에 미리 남겨 주세요.</li>
         <li>노쇼 방지를 위해 예약금 10,000원 선결제 제도를 운영하고 있습니다.</li>
       </ul>
-    </details>
+    </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="faq bg-soft pg" id="faq">
+<section class="faq bg-soft" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">FAQ</span>
@@ -1088,17 +964,12 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 <!-- VISIT -->
 <section id="visit">
   <div class="wrap">
-    <div class="sec-head d-only">
+    <div class="sec-head">
       <span class="eyebrow">Visit</span>
       <h2 class="display">오시는 길</h2>
     </div>
     <div class="visit-grid">
-      <div class="v-left">
-        <div class="v-info pg">
-          <div class="sec-head m-only">
-      <span class="eyebrow">Visit</span>
-      <h2 class="display">오시는 길</h2>
-    </div>
+      <div >
         <h3 class="v-title">매장 정보</h3>
         <dl class="info">
           <dt>주소</dt><dd><strong>서울 마포구 광성로4길 11-10, 2층</strong><span class="cap">GS25 마포신수점 건물 2층 · (지번) 신수동 88-16</span>
@@ -1107,9 +978,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
           <dt>문의</dt><dd><strong><a href="tel:050714971253">0507-1497-1253</a></strong><span class="cap"><a href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener">카카오톡</a> · <a href="http://talk.naver.com/w8lqj2v?frm=mnmb" target="_blank" rel="noopener">네이버 톡톡</a>으로도 문의할 수 있어요</span></dd>
           <dt>편의</dt><dd class="amen"><span>무선 인터넷</span><span>대기공간</span><span>주차</span><span>반려동물 동반</span><span>제로페이</span><span><span class="nw">서울페이·온누리상품권</span></span></dd>
         </dl>
-        </div>
-        <div class="v-way pg">
-        <div class="ph v-photo m-only"><img src="images/visit.jpg" alt="디어리 창밖으로 보이는 경의선숲길" loading="lazy"></div>
         <h3 class="v-title">찾아오는 길</h3>
         <ul class="way">
           <li><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg></span><div><strong>6호선 대흥역 4번 출구</strong><p>경의선숲길을 따라 서강대역 방향으로 도보 6~8분</p></div></li>
@@ -1117,7 +985,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
           <li><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 21v-4M16 21v-4"/></svg></span><div><strong>버스 6716 · 7016 · 7613</strong><p>‘광성중고등학교’ 정류장 하차 후 경의선숲길 방향</p></div></li>
           <li><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><div><strong>신수노외공영주차장 (매장 옆)</strong><p>최대 3시간 주차비 지원 · 자리가 적어 대중교통을 권해요</p></div></li>
         </ul>
-        </div>
       </div>
       <div class="visit-media"><div class="ph arch"><img src="images/visit.jpg" alt="디어리 창밖으로 보이는 경의선숲길" loading="lazy"></div></div>
     </div>
@@ -1125,7 +992,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </section>
 
 <!-- CLOSING -->
-<section class="closing sec-green pg">
+<section class="closing sec-green">
   <div class="wrap">
     <img class="logo2" src="images/logo.png" alt="Dearly for hair">
     <span class="eyebrow">Dear, you</span>
@@ -1138,7 +1005,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </section>
 
 <!-- GIFT -->
-<section id="gift" class="pg">
+<section id="gift">
   <div class="wrap">
     <div class="gift-box">
       <div class="sp" aria-hidden="true">✦</div>
@@ -1149,7 +1016,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
         <li><span class="k">1</span><div><strong>디어리 카카오톡 채널 추가</strong><p class="cap">채널을 추가하시면 이벤트와 예약 소식을 가장 먼저 받아 보실 수 있어요.</p><a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>채널 추가하기</a></div></li>
         <li><span class="k">2</span><div><strong>예약할 때 “홈페이지 보고 왔어요”</strong><p class="cap">네이버 예약은 요청사항에, 카카오톡은 첫 메시지에 적어 주세요.</p></div></li>
       </ol>
-      <p class="cap small"><span class="d-only">예약은 화면 아래 버튼이나 위의 <span class="nw">예약·문의에서</span> 할 수 있어요.<br></span>첫 방문 고객님 1회 · 채널 추가 후 예약 시 적용 · 자세한 조건은 예약 시 안내해 드립니다.</p>
+      <p class="cap small">예약은 화면 아래 버튼이나 위의 <span class="nw">예약·문의에서</span> 할 수 있어요.<br>첫 방문 고객님 1회 · 채널 추가 후 예약 시 적용 · 자세한 조건은 예약 시 안내해 드립니다.</p>
     </div>
   </div>
 </section>
@@ -1196,7 +1063,7 @@ var nav=[].slice.call(document.querySelectorAll('nav.gnb a')), seg=[].slice.call
 var tNav=track(nav,160), tSeg=track(seg,220), last=-2;
 function onScroll(){
   var i=tNav(); tSeg();
-  if(i!==last&&i>=0){var a=nav[i],row=a.closest('nav.gnb'); if(row.scrollWidth>row.clientWidth) row.scrollLeft=a.offsetLeft-row.clientWidth/2+a.offsetWidth/2;}
+  if(i!==last&&i>=0){var a=nav[i],row=a.closest('nav.gnb'); if(row.scrollWidth>row.clientWidth) row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}
   last=i;
 }
 window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
@@ -1210,7 +1077,7 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){jumping=true;hdr.classList.remove('is-hidden');setTimeout(function(){jumping=false;lastY=window.scrollY},900)})});
   window.addEventListener('scroll',function(){
     var y=window.scrollY;
-    if(!mq.matches||jumping||window.__snapping){lastY=y;return}
+    if(!mq.matches||jumping){lastY=y;return}
     if(y>lastY+6&&y>200) hdr.classList.add('is-hidden');
     else if(y<lastY-6||y<200) hdr.classList.remove('is-hidden');
     lastY=y;
@@ -1243,28 +1110,6 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4) i=dots.length-1;
     dots.forEach(function(d,k){d.classList.toggle('on',k===i)});
   },{passive:true});
-})();
-
-// floating bar: band behind the buttons takes the colour of the page under it
-(function(){
-  var fbar=document.querySelector('.fbar'), raf=0;
-  function bgAt(el){
-    while(el&&el!==document.documentElement){
-      var c=getComputedStyle(el).backgroundColor, m=c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-      if(m&&(m[4]===undefined||+m[4]>0.5)) return m[1]+','+m[2]+','+m[3];
-      el=el.parentElement;
-    }
-    return '255,255,255';
-  }
-  function update(){
-    raf=0; if(!mq.matches) return;
-    var h=(window.visualViewport&&window.visualViewport.height)||document.documentElement.clientHeight;
-    var el=document.elementFromPoint(6,h-30);
-    if(el&&fbar.contains(el)) return;
-    fbar.style.setProperty('--fade',bgAt(el));
-  }
-  window.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(update); },{passive:true});
-  window.addEventListener('resize',update); update();
 })();
 
 // youtube row dots
@@ -1302,105 +1147,31 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 })();
 
-// mobile paging: one-screen pages turn with a small scroll; tall pages scroll freely
+// mobile hero: full screen, small scroll glides past it (and back)
 (function(){
-  var hero=document.querySelector('.hero'), hdr=document.querySelector('header.top'), fbar=document.querySelector('.fbar');
+  var hero=document.querySelector('.hero'), hdr=document.querySelector('header.top'), busy=false, lastY=window.scrollY;
   function setH(){document.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
   setH(); window.addEventListener('resize',setH);
-  function heroEnd(){return hero.offsetTop+hero.offsetHeight}
-  function bar(){ fbar.classList.toggle('is-off', mq.matches && window.scrollY < heroEnd()-hdr.offsetHeight-10); }
+  function end(){return hero.offsetTop+hero.offsetHeight}
+  var fbar=document.querySelector('.fbar');
+  function bar(){ fbar.classList.toggle('is-off', mq.matches && window.scrollY < end()-hdr.offsetHeight-10); }
   bar(); window.addEventListener('scroll',bar,{passive:true}); window.addEventListener('resize',bar);
-
-  function viewH(){return (window.visualViewport&&window.visualViewport.height)||document.documentElement.clientHeight}
-  function top(el){return Math.round(el.getBoundingClientRect().top+window.scrollY)}
-  // snap points: every page start, and long pages cut into screen-sized pieces
-  // at item boundaries (cards, menu items, rows) so nothing is split mid-item
-  var CHUNK='.sec-head,.seg,.part,.part-head,.part-note,.mi,.menu-hint,.menu-foot,.bcard,.notice,.v-title,.info dt,.way li,.visit-media,.rooms > *,.rooms-note,.faq-list details:not([hidden]),.faq-more-wrap,.step,.step-text,.steps-list > li,.chapter,.intro-grid > *,.quotes li,.hint,.concerns li,.q-lead,.why-card,.so,.director,.statement,.cases,.disclaimer,.rev-head,.rgrid,.guarantee,.gift-box,.gsteps li,.closing .display,.closing .body,.yt,.yt-row,.rev-src,.notice,.v-photo,.room';
-  function points(){
-    var vh=viewH(), usable=vh-88, max=Math.max(0,document.documentElement.scrollHeight-vh);
-    var starts=[0].concat([].slice.call(document.querySelectorAll('.pg')).map(top));
-    var pages=[].slice.call(document.querySelectorAll('.pg'));
-    var pts=[];
-    for(var k=0;k<starts.length;k++){
-      var a=starts[k], b=(k+1<starts.length)?starts[k+1]:document.documentElement.scrollHeight;
-      pts.push(a);
-      if(k===0) continue;                        // hero is always one screen
-      if(b-a<=vh) continue;
-      var cands=[].slice.call(pages[k-1].querySelectorAll(CHUNK))
-        .filter(function(e){return e.offsetParent!==null})
-        .map(function(e){return top(e)-16})
-        .filter(function(t){return t>a+40&&t<b-40})
-        .sort(function(x,y){return x-y});
-      // last piece ends exactly where the next page begins (bottom of the screen)
-      var last=b-vh, s0=a, guard=0;
-      while(last-s0>usable && guard++<40){
-        var best=null;
-        for(var c=0;c<cands.length;c++){ var t=cands[c]; if(t>s0+vh*0.35 && t<=s0+usable && t<last) best=t; }
-        if(best===null) best=Math.min(s0+usable,last);
-        pts.push(best); s0=best;
-      }
-      if(last-s0>130) pts.push(last);   // skip tiny leftover steps (mostly bottom spacing)
-    }
-    pts.push(max);
-    pts=pts.map(function(v){return Math.min(Math.round(v),max)}).filter(function(v,k,arr){return arr.indexOf(v)===k}).sort(function(x,y){return x-y});
-    return pts;
-  }
-  var busy=false, touching=false, startY=window.scrollY, idle=true, timer;
-  window.snapBusy=function(ms,target){
-    busy=true;window.__snapping=true;clearTimeout(window.__sb);
-    var last=-1, still=0, t0=Date.now();
-    (function wait(){
-      var y=window.scrollY, el=Date.now()-t0;
-      if(Math.abs(y-last)<1){still++}else{still=0}
-      last=y;
-      var arrived = target==null ? (still>=4 && el>(ms||150)) : (Math.abs(y-target)<2 && still>=2);
-      if(arrived || (still>=12 && el>900) || el>3000){busy=false;window.__snapping=false;startY=window.scrollY;idle=true;if(target==null)setTimeout(settle,60);return}
-      window.__sb=setTimeout(wait,50);
-    })();
-  };
-  function go(y){
-    if(Math.abs(y-window.scrollY)<2){return}
-    window.snapBusy(150,y);
-    if(y>0) hdr.classList.add('is-hidden'); else hdr.classList.remove('is-hidden');
-    window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
-  }
-  function settle(){
-    if(!mq.matches||busy||touching) return;
-    var y=window.scrollY, vh=viewH(), dir=y-startY, pts=points(), i=0;
-    for(var k=0;k<pts.length;k++){ if(pts[k]<=y+1) i=k; }
-    var cur=pts[i], nxt=pts[Math.min(i+1,pts.length-1)], h=nxt-cur, fits=h<=vh+132;
-    var T=24, edge=48;
-    if(Math.abs(dir)<4){
-      // nothing moved by the user: if we are resting off-grid inside a one-screen page, align to the nearer edge
-      if(fits && y!==cur && y!==nxt){ go((y-cur)<(nxt-y)?cur:nxt); }
-      startY=y;idle=true;return
-    }
-    if(fits){
-      if(dir>0 && y>cur+T) go(nxt);
-      else if(dir<0 && y<nxt-T) go(cur);
-    }else{
-      if(dir>0 && y+vh>=nxt-edge && y<nxt) go(nxt);           // reached the end of a long page
-      else if(dir<0 && y<cur+edge && y>cur) go(cur);          // back near its top
-    }
-    startY=window.scrollY; idle=true;
-  }
+  function go(y){busy=true; window.scrollTo({top:y,behavior:reduce?'auto':'smooth'}); setTimeout(function(){busy=false;lastY=window.scrollY},700)}
   window.addEventListener('scroll',function(){
-    if(idle&&!busy){idle=false}
-    clearTimeout(timer); timer=setTimeout(settle,140);
+    var y=window.scrollY, e=end();
+    if(!mq.matches||busy){lastY=y;return}
+    if(y>lastY && lastY<8 && y<e-40) go(e);            // leaving the top -> jump below the photo
+    else if(y<lastY && y<e-40 && y>0 && lastY<=e+4) go(0); // coming back up into the photo -> back to top
+    lastY=y;
   },{passive:true});
-  window.addEventListener('touchstart',function(){touching=true; if(idle) startY=window.scrollY},{passive:true});
-  window.addEventListener('touchend',function(){touching=false; clearTimeout(timer); timer=setTimeout(settle,160)},{passive:true});
-  // jumping via links / tabs never fights the snap
-  document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(a) window.snapBusy(300); });
 })();
 
 // 4) menu: accordion on mobile (first part open), all open on desktop; tabs open their part
 (function(){
   var parts=[].slice.call(document.querySelectorAll('.part'));
-  var note=document.querySelector('details.notice');
-  function setup(){ parts.forEach(function(p){ p.open = !mq.matches; }); if(note) note.open=!mq.matches; }
+  function setup(){ parts.forEach(function(p,i){ p.open = mq.matches ? i===0 : true; }); }
   setup(); mq.addEventListener('change',setup);
-  parts.concat(note?[note]:[]).forEach(function(p){ p.querySelector('summary').addEventListener('click',function(e){ if(!mq.matches) e.preventDefault(); }); });
+  parts.forEach(function(p){ p.querySelector('summary').addEventListener('click',function(e){ if(!mq.matches) e.preventDefault(); }); });
   document.querySelectorAll('.seg a').forEach(function(a){
     a.addEventListener('click',function(){ var t=document.querySelector(a.getAttribute('href')); if(t) t.open=true; });
   });
