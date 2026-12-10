@@ -127,7 +127,8 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .top-cta{flex:none;height:40px;padding:0 var(--s2);font-size:14px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:calc(100vh - 72px);min-height:560px;max-height:920px;overflow:hidden;background:#2b2a27}
+.hero{position:relative;height:calc(100vh - 72px);min-height:560px;max-height:920px;overflow:hidden;background:#2b2a27;padding:0;box-shadow:none}
+section.hero{padding:0}
 .hero .bg{position:absolute;inset:-60px;background:center/cover url(images/hero.jpg);filter:blur(40px) brightness(.85)}
 .hero .frame{position:relative;margin:0 auto;height:100%;aspect-ratio:804/1280;max-width:100%}
 .hero .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
@@ -140,7 +141,8 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .chapter .cap{margin-top:4px}
 
 /* ---------- intro ---------- */
-.intro{padding-top:var(--s3)}
+.intro{padding-top:0;padding-bottom:var(--s7)}
+.section-pack{padding-top:0}
 .intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s6);align-items:start}
 .pin{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:var(--fs-cap);font-weight:600;color:var(--ink)}
 .pin svg{width:14px;height:14px;color:var(--point)}
@@ -203,7 +205,10 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 /* ---------- steps ---------- */
 .steps-list{display:flex;flex-direction:column;gap:var(--s7)}
 .step{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
-.step:nth-child(even) .step-media{order:2}
+.step.step-flip .step-media{order:2}
+.process-step{padding-top:var(--s5);padding-bottom:var(--s5)}
+.process-step.process-head{padding-top:var(--s7)}
+.process-step .sec-head{margin-bottom:var(--s5)}
 .step-media{position:relative}
 .arch{width:100%;max-width:420px;aspect-ratio:420/520;border-radius:999px 999px var(--r-card) var(--r-card);margin:0 auto}
 .step-text .eyebrow{color:var(--g-mint)}
@@ -491,9 +496,10 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .director{flex-direction:column;text-align:center;padding:var(--s3) var(--s2)}
   .director .sns{justify-content:center}
 
-  .steps-list{gap:var(--s6)}
   .step{grid-template-columns:1fr;gap:var(--s3)}
-  .step:nth-child(even) .step-media{order:0}
+  .step.step-flip .step-media{order:0}
+  .process-step{padding-top:var(--s4);padding-bottom:var(--s4)}
+  .process-step.process-head{padding-top:var(--s6)}
   .arch{max-width:none}
 
   #style{padding-bottom:var(--s4)}
@@ -598,6 +604,41 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .intro .lead{font-size:16px}
   .intro-body{font-size:14.5px}
 }
+
+/* === DEV page dividers — REMOVE LATER === */
+body > section,
+body > footer{
+  box-shadow: inset 0 1px 0 #9e9e9e;
+  position: relative;
+}
+body > section::after,
+body > footer::after{
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 20;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #666;
+  background: rgba(245,245,245,.92);
+  border: 1px solid #cfcfcf;
+  padding: 2px 7px;
+  border-radius: 4px;
+  pointer-events: none;
+  line-height: 1.3;
+  content: "section";
+}
+body > section[id]::after{content:"#" attr(id)}
+body > footer::after{content:"footer"}
+body > section.hero{box-shadow:none}
+body > .sec-green::after,
+body > .closing::after{
+  color: #ddd;
+  background: rgba(20,30,26,.85);
+  border-color: rgba(255,255,255,.2);
+}
+/* === /DEV page dividers === */
 </style>
 </head>
 <body>
@@ -614,23 +655,22 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </header>
 
-<div class="hero" role="img" aria-label="당신의 머릿결이 아름답게 빛나길 — 디어리만의 모발 개선">
+<section id="section01" class="hero" role="img" aria-label="당신의 머릿결이 아름답게 빛나길 — 디어리만의 모발 개선">
   <div class="bg"></div>
   <div class="frame"><img src="images/hero.jpg" alt=""></div>
   <a class="hero-cue" href="#about" aria-label="아래로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-</div>
+</section>
 
-<!-- CHAPTER 01 -->
-<div class="chapter">
-  <div class="num" aria-hidden="true">01</div>
-  <p class="title">이야기의 시작</p>
-  <p class="cap">숲길의 작은 집, 그리고 당신의 고민</p>
-</div>
-
-<section class="intro" id="about">
+<!-- section02: CHAPTER 01 + 소개 -->
+<section id="about" class="section02 intro section-pack">
+  <div class="chapter">
+    <div class="num" aria-hidden="true">01</div>
+    <p class="title">이야기의 시작</p>
+    <p class="cap">숲길의 작은 집, 그리고 당신의 고민</p>
+  </div>
   <div class="wrap">
     <div class="intro-grid">
-      <div >
+      <div>
         <a class="pin" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>마포 프라이빗 헤어클리닉 · 대흥역 6분</a>
         <h1 class="display">부스스함은 잠재우고,<br>꺼진 볼륨은 채우고.</h1>
         <p class="lead">승무원들이 쉬는 날 몰래 찾는<br>비밀의 헤어클리닉, <b>디어리</b>.</p>
@@ -649,7 +689,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<section class="about bg-soft" style="padding-top:var(--s6)">
+<!-- section03: Dear, you -->
+<section id="section03" class="about bg-soft">
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:0">
       <span class="eyebrow">Dear, you</span>
@@ -668,14 +709,13 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- CHAPTER 02 -->
-<div class="chapter" id="story">
-  <div class="num" aria-hidden="true">02</div>
-  <p class="title">풀리지 않던 고민</p>
-  <p class="cap">몇 번을 바꿔도 그대로였던 이유</p>
-</div>
-
-<section style="padding-top:0">
+<!-- section04: CHAPTER 02 + why -->
+<section id="section04" class="section-pack">
+  <div class="chapter">
+    <div class="num" aria-hidden="true">02</div>
+    <p class="title">풀리지 않던 고민</p>
+    <p class="cap">몇 번을 바꿔도 그대로였던 이유</p>
+  </div>
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Why it never changed</span>
@@ -689,14 +729,13 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- CHAPTER 03 -->
-<div class="chapter">
-  <div class="num" aria-hidden="true">03</div>
-  <p class="title">디어리를 만나는 순간</p>
-  <p class="cap">머리보다 이야기를 먼저 듣는 곳</p>
-</div>
-
-<section class="turn" style="padding-top:0">
+<!-- section05: CHAPTER 03 + 전환 카피 -->
+<section id="section05" class="turn section-pack">
+  <div class="chapter">
+    <div class="num" aria-hidden="true">03</div>
+    <p class="title">디어리를 만나는 순간</p>
+    <p class="cap">머리보다 이야기를 먼저 듣는 곳</p>
+  </div>
   <div class="wrap">
     <span class="eyebrow">The turning point</span>
     <p class="statement">먼저 고객님의 이야기를 충분히 듣고, 지금 모발에 가장 잘 맞는 라인을 찾은 뒤 <em>직접 느끼실 수 있는 결과로 보답합니다.</em></p>
@@ -711,60 +750,73 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<section id="process" class="sec-green">
+<!-- section06~09: process steps -->
+<section id="process" class="section06 process-step process-head sec-green">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">How we care</span>
       <h2 class="display">디어리에서는 이렇게 시술합니다</h2>
       <p class="body">부스스한 머릿결도, 꺼진 볼륨도 이 네 단계를 거쳐 달라집니다.</p>
     </div>
-    <ol class="steps-list">
-      <li class="step">
-        <div class="step-media"><div class="ph arch"><img src="images/step1.jpg" alt="원목 테이블이 있는 디어리 상담 공간" loading="lazy"></div></div>
-        <div class="step-text">
-          <span class="eyebrow">Step 01</span>
-          <h3 class="display">고객님의 이야기를<br>먼저 듣습니다</h3>
-          <p class="body">머리를 만지기 전에, 원하는 스타일과 평소 손질하면서 느꼈던 불편함, 지난 시술 이력까지 충분히 듣습니다.</p>
-        </div>
-      </li>
-      <li class="step">
-        <div class="step-media"><div class="ph arch"><video src="images/step2.mp4" poster="images/step2.jpg" autoplay muted loop playsinline aria-label="대표원장이 태블릿으로 고객님의 모발 상태를 함께 보며 상담하는 모습"></video></div></div>
-        <div class="step-text">
-          <span class="eyebrow">Step 02</span>
-          <h3 class="display">나에게 필요한 방향을<br>직접 알려 드립니다</h3>
-          <p class="body">대표원장이 고객님의 모발 · 두피 · 관리 습관 · 원하는 스타일을 함께 살펴, 나에게 필요한 방향을 직접 추려 알려 드립니다. 필요한 경우 모발이 아닌 <b>두피 라인</b>을 권해 드리기도 합니다.</p>
-          <div class="chips"><span>모발</span><span>두피</span><span>관리 습관</span><span>원하는 스타일</span></div>
-        </div>
-      </li>
-      <li class="step">
-        <div class="step-media"><div class="ph arch"><img src="images/step3.jpg" alt="통창 아래 샴푸 의자가 놓인 디어리 1인 프라이빗 룸" loading="lazy"></div></div>
-        <div class="step-text">
-          <span class="eyebrow">Step 03</span>
-          <h3 class="display">한자리에서, 한 분만</h3>
-          <p class="body">한 분만을 위한 프라이빗 룸에서, 앉은 자리에서 샴푸부터 케어 · 시술 · 커트까지 모든 시술을 경험하실 수 있도록 집중해 드립니다.</p>
-        </div>
-      </li>
-      <li class="step">
-        <div class="step-media"><div class="ph arch"><img src="images/step4.jpg" alt="Dearly 로고가 찍힌 홈케어 파우치들" loading="lazy"></div></div>
-        <div class="step-text">
-          <span class="eyebrow">Step 04</span>
-          <h3 class="display">마무리 &amp; 홈케어</h3>
-          <p class="body">스타일을 다듬고, 집에서 이어갈 쉬운 손질법과 관리 방법을 알려 드립니다. 살롱에서 경험한 느낌을 집에서도 이어가실 수 있도록, <b>당일 사용한 케어 라인 그대로 선물</b>해 드립니다.</p>
-          <p class="body step-note">잠깐 찰랑거리는 머릿결이 아닌, 다음 날에도 경험하실 수 있도록 고객의 입장에서 디어리는 진심을 다합니다.</p>
-        </div>
-      </li>
-    </ol>
+    <div class="step">
+      <div class="step-media"><div class="ph arch"><img src="images/step1.jpg" alt="원목 테이블이 있는 디어리 상담 공간" loading="lazy"></div></div>
+      <div class="step-text">
+        <span class="eyebrow">Step 01</span>
+        <h3 class="display">고객님의 이야기를<br>먼저 듣습니다</h3>
+        <p class="body">머리를 만지기 전에, 원하는 스타일과 평소 손질하면서 느꼈던 불편함, 지난 시술 이력까지 충분히 듣습니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- CHAPTER 04 -->
-<div class="chapter">
-  <div class="num" aria-hidden="true">04</div>
-  <p class="title">달라진 머릿결, 그리고 당신의 차례</p>
-  <p class="cap">결과로 말하고, 여운으로 남습니다</p>
-</div>
+<section id="section07" class="process-step sec-green">
+  <div class="wrap">
+    <div class="step step-flip">
+      <div class="step-media"><div class="ph arch"><video src="images/step2.mp4" poster="images/step2.jpg" autoplay muted loop playsinline aria-label="대표원장이 태블릿으로 고객님의 모발 상태를 함께 보며 상담하는 모습"></video></div></div>
+      <div class="step-text">
+        <span class="eyebrow">Step 02</span>
+        <h3 class="display">나에게 필요한 방향을<br>직접 알려 드립니다</h3>
+        <p class="body">대표원장이 고객님의 모발 · 두피 · 관리 습관 · 원하는 스타일을 함께 살펴, 나에게 필요한 방향을 직접 추려 알려 드립니다. 필요한 경우 모발이 아닌 <b>두피 라인</b>을 권해 드리기도 합니다.</p>
+        <div class="chips"><span>모발</span><span>두피</span><span>관리 습관</span><span>원하는 스타일</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="style" style="padding-top:0">
+<section id="section08" class="process-step sec-green">
+  <div class="wrap">
+    <div class="step">
+      <div class="step-media"><div class="ph arch"><img src="images/step3.jpg" alt="통창 아래 샴푸 의자가 놓인 디어리 1인 프라이빗 룸" loading="lazy"></div></div>
+      <div class="step-text">
+        <span class="eyebrow">Step 03</span>
+        <h3 class="display">한자리에서, 한 분만</h3>
+        <p class="body">한 분만을 위한 프라이빗 룸에서, 앉은 자리에서 샴푸부터 케어 · 시술 · 커트까지 모든 시술을 경험하실 수 있도록 집중해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="section09" class="process-step sec-green">
+  <div class="wrap">
+    <div class="step step-flip">
+      <div class="step-media"><div class="ph arch"><img src="images/step4.jpg" alt="Dearly 로고가 찍힌 홈케어 파우치들" loading="lazy"></div></div>
+      <div class="step-text">
+        <span class="eyebrow">Step 04</span>
+        <h3 class="display">마무리 &amp; 홈케어</h3>
+        <p class="body">스타일을 다듬고, 집에서 이어갈 쉬운 손질법과 관리 방법을 알려 드립니다. 살롱에서 경험한 느낌을 집에서도 이어가실 수 있도록, <b>당일 사용한 케어 라인 그대로 선물</b>해 드립니다.</p>
+        <p class="body step-note">잠깐 찰랑거리는 머릿결이 아닌, 다음 날에도 경험하실 수 있도록 고객의 입장에서 디어리는 진심을 다합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- section10: CHAPTER 04 + 시술 사례 -->
+<section id="style" class="section10 section-pack">
+  <div class="chapter">
+    <div class="num" aria-hidden="true">04</div>
+    <p class="title">달라진 머릿결, 그리고 당신의 차례</p>
+    <p class="cap">결과로 말하고, 여운으로 남습니다</p>
+  </div>
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Before &amp; After</span>
@@ -814,8 +866,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- GUARANTEE -->
-<section id="guarantee">
+<!-- section11: guarantee -->
+<section id="guarantee" class="section11">
   <div class="wrap">
     <div class="guarantee">
       <div class="badge" aria-hidden="true">
@@ -837,8 +889,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section id="review" class="sec-green">
+<!-- section12: reviews -->
+<section id="review" class="section12 sec-green">
   <div class="wrap">
     <div class="rev-head">
       <div><span class="eyebrow">Voices</span><h2 class="display">Dear 분들이 남겨주신 이야기</h2></div>
@@ -861,8 +913,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- YOUTUBE -->
-<section id="youtube" class="bg-soft">
+<!-- section13: youtube -->
+<section id="youtube" class="section13 bg-soft">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">YouTube</span>
@@ -890,8 +942,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- MENU -->
-<section id="menu">
+<!-- section14: menu -->
+<section id="menu" class="section14">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Menu &amp; Price</span>
@@ -941,8 +993,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- ROOMS -->
-<section class="bg-soft rooms-sec" id="rooms">
+<!-- section15: rooms -->
+<section class="section15 bg-soft rooms-sec" id="rooms">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Choose your room</span>
@@ -962,8 +1014,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- BOOKING -->
-<section id="booking">
+<!-- section16: booking -->
+<section id="booking" class="section16">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Reservation</span>
@@ -988,8 +1040,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq bg-soft" id="faq">
+<!-- section17: faq -->
+<section class="section17 faq bg-soft" id="faq">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">FAQ</span>
@@ -1012,8 +1064,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- VISIT -->
-<section id="visit">
+<!-- section18: visit -->
+<section id="visit" class="section18">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Visit</span>
@@ -1044,8 +1096,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- CLOSING -->
-<section class="closing sec-green">
+<!-- section19: closing -->
+<section id="section19" class="closing sec-green">
   <div class="wrap">
     <img class="logo2" src="images/logo.png" alt="Dearly for hair">
     <span class="eyebrow">Dear, you</span>
@@ -1057,8 +1109,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- GIFT -->
-<section id="gift">
+<!-- section20: gift -->
+<section id="gift" class="section20">
   <div class="wrap">
     <div class="gift-box">
       <div class="sp" aria-hidden="true">✦</div>
