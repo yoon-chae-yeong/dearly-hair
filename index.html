@@ -421,11 +421,16 @@ section.hero{padding:0}
 .visit-map{position:relative;z-index:1;width:100%;margin:var(--s4) 0 var(--s3);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--soft);aspect-ratio:16/11;min-height:280px;max-height:420px;touch-action:pan-y;-webkit-user-drag:none;overflow-anchor:none}
 .visit-map #nmap{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .nmap-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#eef1ec 0%,#e3e7e1 48%,#d8ddd6 100%);pointer-events:none}
-/* mobile: no live map JS — tiles/touch were bouncing 오시는 길↔마무리 */
+/* mobile: live map is scroll-through until tapped, so it never traps page scroll */
 @media (max-width:768px){
   .visit-map{height:240px;aspect-ratio:auto;min-height:0;max-height:none}
   .visit-map #nmap{pointer-events:none}
+  .visit-map.is-active{touch-action:none}
+  .visit-map.is-active #nmap{pointer-events:auto;touch-action:none}
 }
+.nmap-activate{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nmap-activate span{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:rgba(28,28,28,.72);color:#fff;font-size:12px;font-weight:700;letter-spacing:-.01em}
+.visit-map.is-active .nmap-activate{display:none}
 .nmap-pin{display:flex;flex-direction:column;align-items:center;gap:6px}
 .nmap-pin .dot{width:34px;height:34px;border-radius:50% 50% 50% 0;background:#ff7a45;color:#fff;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg);box-shadow:0 6px 16px rgba(28,28,28,.22)}
 .nmap-pin .dot svg{width:16px;height:16px;transform:rotate(45deg)}
@@ -1532,7 +1537,7 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   window.addEventListener('load',prefetchClosing);
 })();
 
-// visit map — mobile: static pin only; desktop: Naver Dynamic Map
+// visit map — Naver Dynamic Map (mobile: view-only, lazy-loaded)
 (function(){
   var box=document.getElementById('nmap');
   if(!box) return;
@@ -1540,11 +1545,8 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   function pinHtml(){
     return '<div class="nmap-pin"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M8 8.5 11 14l-1.2 5.5M16 8.5 13 14l1.2 5.5M11 14h2"/></svg></span><span class="name">디어리</span></div>';
   }
-  // mobile live map was the main remaining bounce source in 오시는 길↔마무리
-  if(window.matchMedia('(max-width:768px)').matches){
-    box.innerHTML='<div class="nmap-fallback">'+pinHtml()+'</div>';
-    return;
-  }
+  // mobile: live map, scroll-through until the user taps it (then drag/pinch enabled)
+  var isMobile=window.matchMedia('(max-width:768px)').matches;
   var started=false, ready=false, map=null, fitTimer=null, lastW=0, lastH=0;
   function measure(){
     var host=box.parentElement||box;
@@ -1575,11 +1577,14 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
       zoom:16,
       minZoom:13,
       maxZoom:19,
-      zoomControl:true,
+      zoomControl:!isMobile,
       zoomControlOptions:{position:naver.maps.Position.TOP_LEFT},
       scrollWheel:false,
-      draggable:true,
-      pinchZoom:true,
+      draggable:!isMobile,
+      pinchZoom:!isMobile,
+      disableDoubleTapZoom:isMobile,
+      disableDoubleClickZoom:isMobile,
+      disableTwoFingerTapZoom:isMobile,
       keyboardShortcuts:false,
       scaleControl:false,
       mapDataControl:false,
@@ -1595,9 +1600,30 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
         anchor:new naver.maps.Point(44,48)
       }
     });
+    if(isMobile) setupTapToActivate();
     setTimeout(fit,120);
     window.addEventListener('resize',fitDebounced);
     window.addEventListener('orientationchange',function(){ setTimeout(fit,250); });
+  }
+  function setupTapToActivate(){
+    var wrap=box.parentElement; if(!wrap) return;
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='nmap-activate';
+    btn.setAttribute('aria-label','지도 조작하기');
+    btn.innerHTML='<span>탭해서 지도 움직이기</span>';
+    wrap.insertBefore(btn,box.nextSibling);
+    function setInteractive(on){
+      wrap.classList.toggle('is-active',on);
+      map.setOptions({draggable:on,pinchZoom:on,zoomControl:on,
+        disableDoubleTapZoom:!on,disableDoubleClickZoom:!on,disableTwoFingerTapZoom:!on});
+    }
+    btn.addEventListener('click',function(){ setInteractive(true); });
+    // turn off again once the map scrolls out of view
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){
+        en.forEach(function(e){ if(!e.isIntersecting && wrap.classList.contains('is-active')) setInteractive(false); });
+      },{threshold:0}).observe(wrap);
+    }
   }
   window.navermap_authFailure=function(){
     box.innerHTML='<div class="nmap-fallback">'+pinHtml()+'</div>';
@@ -1617,8 +1643,17 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
     if('requestIdleCallback' in window) requestIdleCallback(function(){ boot(); },{timeout:2500});
     else setTimeout(boot,800);
   }
-  if(document.readyState==='complete') scheduleBoot();
-  else window.addEventListener('load',scheduleBoot);
+  function start(){
+    // mobile: load only when the map is about to scroll into view (avoids layout jank while scrolling)
+    if(isMobile && 'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(en){
+        if(en.some(function(e){return e.isIntersecting;})){ io.disconnect(); boot(); }
+      },{rootMargin:'600px 0px'});
+      io.observe(box);
+    } else scheduleBoot();
+  }
+  if(document.readyState==='complete') start();
+  else window.addEventListener('load',start);
 })();
 </script>
 </body>
