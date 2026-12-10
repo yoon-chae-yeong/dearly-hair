@@ -478,7 +478,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 .foot-in .links a:hover{color:var(--ink)}
 
 /* ---------- to-top + floating bar (mobile) ---------- */
-.to-top{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px));z-index:61;width:44px;height:44px;border-radius:50%;border:1px solid rgba(28,28,28,.1);background:rgba(255,255,255,.14);color:rgba(28,28,28,.72);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,bottom .25s ease,border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.to-top{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:61;width:44px;height:44px;border-radius:50%;border:1px solid rgba(28,28,28,.1);background:rgba(255,255,255,.14);color:rgba(28,28,28,.72);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,bottom .25s ease,border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .to-top.is-on{opacity:1;pointer-events:auto;transform:none}
 .to-top:hover{border-color:rgba(28,28,28,.18);background:rgba(255,255,255,.28);color:var(--ink)}
 .to-top svg{width:18px;height:18px;display:block}
@@ -560,7 +560,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .guarantee .body{margin-left:auto;margin-right:auto}
   .guarantee .cap{text-align:left}
 
-  .cases{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+  .cases{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
   .cases::-webkit-scrollbar{display:none}
   .case{flex:0 0 82%;scroll-snap-align:start}
   .cases-dots{display:flex}
@@ -569,11 +569,11 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .case .count{display:block}
   .rev-head{flex-direction:column;align-items:flex-start}
   .stats div{text-align:left}
-  .rgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+  .rgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
   .rgrid::-webkit-scrollbar{display:none}
   .rcard{flex:0 0 82%;scroll-snap-align:start}
   .rev-dots{display:flex}
-  .yt-row{display:flex;justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+  .yt-row{display:flex;justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
   .yt-row::-webkit-scrollbar{display:none}
   .yt-card{flex:0 0 58%;scroll-snap-align:start}
   .yt-dots{display:flex}
@@ -610,11 +610,11 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .foot-in{flex-direction:column;align-items:flex-start;gap:var(--s2)}
   .foot-in .links{margin-left:0}
 
-  /* floating bar: flush to screen bottom; safe-area/chrome go into padding so no gap under buttons */
-  :root{--fbar-space:calc(84px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px))}
-  .to-top{right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px))}
-  .to-top.is-above-fbar{bottom:calc(76px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px))}
-  .fbar{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px));background:linear-gradient(to top,#fff 0%,#fff 58%,rgba(255,255,255,.92) 78%,transparent);pointer-events:none}
+  /* floating bar: fixed height reserve — do NOT tie body padding to live browser-ui (causes bounce near page end) */
+  :root{--fbar-space:calc(84px + env(safe-area-inset-bottom,0px))}
+  .to-top{right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .to-top.is-above-fbar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .fbar{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#fff 0%,#fff 58%,rgba(255,255,255,.92) 78%,transparent);pointer-events:none}
   .fbar .btn{pointer-events:auto}
   .fbar{transition:transform .25s ease,opacity .25s ease}
   .fbar.is-off{transform:translateY(110%);opacity:0}
@@ -663,7 +663,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .badge strong{font-size:34px}
   /* free vertical space: hide sticky CTA on short screens */
   .fbar{display:none!important}
-  .to-top{bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px))}
+  .to-top{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
   body{padding-bottom:24px}
   html{scroll-padding-bottom:24px}
 }
@@ -1292,32 +1292,18 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
     }
     return 0;
   }
-  function reset(el){
-    var t=timers.get(el);
-    if(t){clearTimeout(t);timers.delete(el)}
-    if(!el.classList.contains('is-in')) return;
-    el.style.transition='none';
-    el.classList.remove('is-in');
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){ el.style.transition=''; });
-    });
-  }
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       var el=e.target;
-      if(e.isIntersecting){
-        if(el.classList.contains('is-in')||timers.has(el)) return;
-        var t=setTimeout(function(){
-          el.classList.add('is-in');
-          timers.delete(el);
-        }, indexInGroup(el)*110);
-        timers.set(el,t);
-      }else{
-        reset(el);
-      }
+      if(!e.isIntersecting) return;
+      if(el.classList.contains('is-in')||timers.has(el)) return;
+      var t=setTimeout(function(){
+        el.classList.add('is-in');
+        timers.delete(el);
+      }, indexInGroup(el)*110);
+      timers.set(el,t);
     });
   },{threshold:.2, rootMargin:'0px 0px -8% 0px'});
-  // wait until initial scroll-pin settles so cards aren't marked visible early
   function start(){ groups.forEach(function(g){g.forEach(function(el){io.observe(el)})}); }
   if(document.readyState==='complete') setTimeout(start,180);
   else window.addEventListener('load',function(){ setTimeout(start,180); });
@@ -1404,20 +1390,8 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   var hero=document.querySelector('.hero'), hdr=document.querySelector('header.top');
   function setH(){document.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
   setH(); window.addEventListener('resize',setH);
-  function setBrowserUi(){
-    var vv=window.visualViewport;
-    if(!vv){document.documentElement.style.setProperty('--browser-ui-bottom','0px');return}
-    // layout viewport vs visual viewport gap (Safari bottom chrome). ignore tiny noise.
-    var gap=Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-    if(gap<12) gap=0;
-    document.documentElement.style.setProperty('--browser-ui-bottom', gap+'px');
-  }
-  setBrowserUi();
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',setBrowserUi);
-    window.visualViewport.addEventListener('scroll',setBrowserUi);
-  }
-  window.addEventListener('resize',setBrowserUi);
+  // keep chrome offset unused for layout — live updates were bouncing scroll near page end
+  document.documentElement.style.setProperty('--browser-ui-bottom','0px');
   var fbar=document.querySelector('.fbar');
   var toTop=document.querySelector('.to-top');
   function syncToTopPos(){
@@ -1509,9 +1483,9 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
         for(var i=0;i<items.length;i++){ if(items[i].el===e.target){ it=items[i]; break; } }
         if(!it) return;
         if(e.isIntersecting) kick(it.v);
-        else if(!it.v.paused) it.v.pause();
+        // keep playing once started — pause/resume while scrolling felt like a bounce near closing↔youtube
       });
-    },{threshold:[0,0.1,0.25], rootMargin:'140px 0px'});
+    },{threshold:0.15, rootMargin:'80px 0px'});
     items.forEach(function(it){ io.observe(it.el); });
   } else {
     vids.forEach(kick);
@@ -1519,14 +1493,11 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   kickVisible();
   window.addEventListener('pageshow',kickVisible);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) kickVisible(); });
-  // some mobile browsers only unlock muted autoplay after a gesture
   function unlock(){
     kickVisible();
     window.removeEventListener('touchstart',unlock,{passive:true});
-    window.removeEventListener('scroll',unlock,{passive:true});
   }
   window.addEventListener('touchstart',unlock,{passive:true});
-  window.addEventListener('scroll',unlock,{passive:true});
 })();
 
 // visit map — Naver Dynamic Map
