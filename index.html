@@ -53,7 +53,7 @@
   --wrap:1040px; --text:640px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:auto;scroll-padding-top:128px;-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior-y:none}
+html{scroll-behavior:auto;scroll-padding-top:128px;-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior-y:none;overflow-anchor:none}
 @media (hover:hover) and (pointer:fine){
   html{scroll-behavior:smooth}
 }
@@ -119,7 +119,7 @@ section{padding:calc(var(--s7) + var(--s2)) 0}
 .ico{width:18px;height:18px;flex:none}
 
 /* ---------- header ---------- */
-header.top{position:sticky;top:0;z-index:50;background:#fff;transition:transform .25s ease;border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;gap:var(--s4);max-width:var(--wrap);margin:0 auto;padding:0 var(--s3);height:72px}
 .logo{display:block;width:36px;flex:none}
 .logo img{width:100%}
@@ -418,9 +418,14 @@ section.hero{padding:0}
 .way strong{display:block;font-size:15px;font-weight:600;line-height:1.45}
 .way p{font-size:13px;color:var(--muted);margin-top:2px}
 .addr-actions .btn{margin-top:0;text-decoration:none}
-.visit-map{position:relative;z-index:1;width:100%;margin:var(--s4) 0 var(--s3);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--soft);aspect-ratio:16/11;min-height:280px;max-height:420px}
-.visit-map #nmap{position:absolute;inset:0;width:100%;height:100%}
-.visit-map #nmap > div{width:100%!important;height:100%!important}
+.visit-map{position:relative;z-index:1;width:100%;margin:var(--s4) 0 var(--s3);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--soft);aspect-ratio:16/11;min-height:280px;max-height:420px;touch-action:pan-y;-webkit-user-drag:none;overflow-anchor:none}
+.visit-map #nmap{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.nmap-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#eef1ec 0%,#e3e7e1 48%,#d8ddd6 100%);pointer-events:none}
+/* mobile: no live map JS — tiles/touch were bouncing 오시는 길↔마무리 */
+@media (max-width:768px){
+  .visit-map{height:240px;aspect-ratio:auto;min-height:0;max-height:none}
+  .visit-map #nmap{pointer-events:none}
+}
 .nmap-pin{display:flex;flex-direction:column;align-items:center;gap:6px}
 .nmap-pin .dot{width:34px;height:34px;border-radius:50% 50% 50% 0;background:#ff7a45;color:#fff;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg);box-shadow:0 6px 16px rgba(28,28,28,.22)}
 .nmap-pin .dot svg{width:16px;height:16px;transform:rotate(45deg)}
@@ -429,7 +434,8 @@ section.hero{padding:0}
 .visit-map-link .nv{width:12px;height:12px;color:var(--accent)}
 .visit-map-link:hover{border-color:var(--ink)}
 /* ---------- closing / gift ---------- */
-.closing{position:relative;text-align:center;overflow:hidden;isolation:isolate;background:#14201c}
+.closing{position:relative;text-align:center;overflow:hidden;isolation:isolate;background:#14201c;overflow-anchor:none}
+#visit,#youtube{overflow-anchor:none}
 .closing .closing-media{position:absolute;inset:0;z-index:0;pointer-events:none}
 .closing .closing-media video{width:100%;height:100%;object-fit:cover;object-position:center}
 .closing .closing-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,22,.72) 0%,rgba(16,26,22,.78) 45%,rgba(16,26,22,.86) 100%)}
@@ -513,9 +519,8 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   nav.gnb .row{width:max-content;min-width:100%;box-sizing:border-box;justify-content:space-between;gap:12px;padding:0 16px}
   nav.gnb a{padding:12px 0;flex:none;white-space:nowrap;font-size:clamp(13px,3.5vw,15px)}
   .top-cta{display:none}
-  header.top.is-hidden{transform:translateY(-100%)}
-
-  .hero{height:calc(100svh - var(--hdr-h,92px));min-height:min(480px,100svh - var(--hdr-h,92px));max-height:none}
+  /* lock to --app-h (set once in JS) — live svh resizes hero while scrolling lower sections → bounce */
+  .hero{height:calc(var(--app-h,100vh) - var(--hdr-h,92px));min-height:min(480px,calc(var(--app-h,100vh) - var(--hdr-h,92px)));max-height:none}
   .hero .bg{inset:-40px;filter:blur(24px) brightness(.7)}
   .hero .frame{width:100%;height:calc(100% - 64px);aspect-ratio:auto;margin:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 
@@ -573,9 +578,9 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .rgrid::-webkit-scrollbar{display:none}
   .rcard{flex:0 0 82%;scroll-snap-align:start}
   .rev-dots{display:flex}
-  .yt-row{display:flex;justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .yt-row{display:flex;justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:none;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain;overscroll-behavior-y:none}
   .yt-row::-webkit-scrollbar{display:none}
-  .yt-card{flex:0 0 58%;scroll-snap-align:start}
+  .yt-card{flex:0 0 58%;scroll-snap-align:none;-webkit-user-drag:none}
   .yt-dots{display:flex}
   .rev-src{text-align:center}
 
@@ -623,7 +628,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .fbar .call{padding:0}
   body{padding-bottom:var(--fbar-space)}
   html{scroll-padding-bottom:var(--fbar-space)}
-  .visit-map{min-height:220px;max-height:min(360px,46svh)}
 }
 
 /* rooms: tall phones keep one-screen feel; short viewports fall back to ratio */
@@ -631,7 +635,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .rooms-sec{padding:32px 0 28px}
   .rooms-sec .sec-head{margin-bottom:22px}
   .rooms-sec .rooms{gap:10px}
-  .rooms-sec .room .ph{aspect-ratio:auto;height:clamp(130px,32svh,260px)}
+  .rooms-sec .room .ph{aspect-ratio:auto;height:clamp(130px,42vw,260px)}
   .rooms-sec .room-info{padding:10px 18px 11px}
   .rooms-sec .room .title{margin-top:0;font-size:17px;line-height:1.4}
   .rooms-sec .room .body{margin-top:2px;font-size:14px;line-height:1.5}
@@ -639,33 +643,32 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .rooms-sec .rooms-note{margin-top:10px}
 }
 
-/* short mobile viewport (landscape / reduced height) */
-@media (max-width:768px) and (max-height:700px){
-  :root{--fbar-space:0px}
-  section{padding:calc(var(--s5) + var(--s1)) 0}
-  .sec-head{margin-bottom:var(--s3)}
-  .hero{height:calc(100svh - var(--hdr-h,92px));min-height:0}
-  .hero .frame{height:calc(100% - 48px)}
-  .rooms-sec{padding:20px 0 18px}
-  .rooms-sec .sec-head{margin-bottom:12px}
-  .rooms-sec .room .ph{height:clamp(100px,26svh,150px)}
-  .rooms-sec .room-info{padding:8px 14px 10px}
-  .visit-map{min-height:160px;max-height:min(220px,42svh);aspect-ratio:16/11;margin:var(--s3) 0 var(--s2)}
-  .visit-note{margin-bottom:var(--s3)}
-  .gift-box{padding:var(--s4) 20px var(--s3);border-radius:160px 160px var(--r-panel) var(--r-panel)}
-  #guarantee{padding-top:var(--s3);padding-bottom:var(--s3)}
-  .guarantee{padding:var(--s4) var(--s3);gap:var(--s3);animation:none}
-  .guarantee:hover{transform:none}
-  .guarantee .lead{font-size:16px;margin-top:var(--s2)}
-  .guarantee .body{font-size:14px}
-  .guarantee .cap{margin-top:var(--s3);padding-top:var(--s2)}
-  .badge{width:112px;height:112px}
-  .badge strong{font-size:34px}
-  /* free vertical space: hide sticky CTA on short screens */
-  .fbar{display:none!important}
-  .to-top{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
-  body{padding-bottom:24px}
-  html{scroll-padding-bottom:24px}
+/* short mobile: locked via html.is-short (NOT live max-height — URL bar toggles were flipping padding near 하단) */
+@media (max-width:768px){
+  html.is-short{--fbar-space:0px}
+  html.is-short section{padding:calc(var(--s5) + var(--s1)) 0}
+  html.is-short .sec-head{margin-bottom:var(--s3)}
+  html.is-short .hero{height:calc(var(--app-h,100vh) - var(--hdr-h,92px));min-height:0}
+  html.is-short .hero .frame{height:calc(100% - 48px)}
+  html.is-short .rooms-sec{padding:20px 0 18px}
+  html.is-short .rooms-sec .sec-head{margin-bottom:12px}
+  html.is-short .rooms-sec .room .ph{height:clamp(100px,28vw,150px)}
+  html.is-short .rooms-sec .room-info{padding:8px 14px 10px}
+  html.is-short .visit-map{height:180px;margin:var(--s3) 0 var(--s2)}
+  html.is-short .visit-note{margin-bottom:var(--s3)}
+  html.is-short .gift-box{padding:var(--s4) 20px var(--s3);border-radius:160px 160px var(--r-panel) var(--r-panel)}
+  html.is-short #guarantee{padding-top:var(--s3);padding-bottom:var(--s3)}
+  html.is-short .guarantee{padding:var(--s4) var(--s3);gap:var(--s3);animation:none}
+  html.is-short .guarantee:hover{transform:none}
+  html.is-short .guarantee .lead{font-size:16px;margin-top:var(--s2)}
+  html.is-short .guarantee .body{font-size:14px}
+  html.is-short .guarantee .cap{margin-top:var(--s3);padding-top:var(--s2)}
+  html.is-short .badge{width:112px;height:112px}
+  html.is-short .badge strong{font-size:34px}
+  html.is-short .fbar{display:none!important}
+  html.is-short .to-top{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  html.is-short body{padding-bottom:24px}
+  html.is-short{scroll-padding-bottom:24px}
 }
 
 /* intro type hierarchy: headline > tagline > story */
@@ -1207,6 +1210,18 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 </div>
 
 <script>
+// lock visual viewport height + short-layout once — live height media queries were flipping fbar padding mid-scroll
+(function(){
+  function lockAppH(){
+    var h=window.innerHeight||0;
+    document.documentElement.style.setProperty('--app-h', h+'px');
+    var short=window.matchMedia('(max-width:768px)').matches && h>0 && h<=700;
+    document.documentElement.classList.toggle('is-short', short);
+  }
+  lockAppH();
+  window.addEventListener('orientationchange',function(){ setTimeout(lockAppH,400); });
+})();
+
 // land on hero top once (do NOT keep forcing — that jumps while the user scrolls)
 (function(){
   if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1262,10 +1277,11 @@ var nav=[].slice.call(document.querySelectorAll('nav.gnb a')), seg=[].slice.call
 var tNav=track(nav,160), tSeg=track(seg,220), last=-2;
 function onScroll(){
   var i=tNav(); tSeg();
-  if(i!==last&&i>=0){
+  // mobile: auto-scrolling gnb during page scroll fights momentum near 오시는 길
+  if(i!==last&&i>=0&&!mq.matches){
     var a=nav[i],row=a.closest('nav.gnb');
     if(row.scrollWidth>row.clientWidth){
-      row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:mq.matches?'auto':'smooth'});
+      row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});
     }
   }
   last=i;
@@ -1307,19 +1323,6 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   function start(){ groups.forEach(function(g){g.forEach(function(el){io.observe(el)})}); }
   if(document.readyState==='complete') setTimeout(start,180);
   else window.addEventListener('load',function(){ setTimeout(start,180); });
-})();
-
-// 2) mobile: hide header while scrolling down, show on scroll up
-(function(){
-  var hdr=document.querySelector('header.top'), lastY=window.scrollY, jumping=false;
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){jumping=true;hdr.classList.remove('is-hidden');setTimeout(function(){jumping=false;lastY=window.scrollY},900)})});
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY;
-    if(!mq.matches||jumping){lastY=y;return}
-    if(y>lastY+6&&y>200) hdr.classList.add('is-hidden');
-    else if(y<lastY-6||y<200) hdr.classList.remove('is-hidden');
-    lastY=y;
-  },{passive:true});
 })();
 
 // 3) cases: dots for the mobile carousel + one-time "drag me" hint
@@ -1387,24 +1390,23 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 // mobile: header height + floating bar visibility + browser chrome offset
 (function(){
-  var hero=document.querySelector('.hero'), hdr=document.querySelector('header.top');
+  var hdr=document.querySelector('header.top');
   function setH(){document.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
-  setH(); window.addEventListener('resize',setH);
+  setH();
   // keep chrome offset unused for layout — live updates were bouncing scroll near page end
   document.documentElement.style.setProperty('--browser-ui-bottom','0px');
   var fbar=document.querySelector('.fbar');
   var toTop=document.querySelector('.to-top');
+  function isShort(){ return document.documentElement.classList.contains('is-short'); }
   function syncToTopPos(){
     if(!toTop) return;
-    var short=window.matchMedia('(max-width:768px) and (max-height:700px)').matches;
-    var fbarOn=mq.matches && !short && !!fbar;
+    var fbarOn=mq.matches && !isShort() && !!fbar;
     toTop.classList.toggle('is-above-fbar', !!fbarOn);
   }
   function bar(){
     if(!fbar){ syncToTopPos(); return; }
-    var short=window.matchMedia('(max-width:768px) and (max-height:700px)').matches;
-    // 하단 바는 모바일에서 항상 고정 (짧은 화면만 CSS로 숨김)
-    if(short||!mq.matches) fbar.classList.add('is-off');
+    // short는 html.is-short로 잠금 — resize/주소창으로 패딩이 바뀌지 않게
+    if(isShort()||!mq.matches) fbar.classList.add('is-off');
     else fbar.classList.remove('is-off');
     syncToTopPos();
   }
@@ -1420,7 +1422,8 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   }
   bar(); syncTop();
   window.addEventListener('scroll',syncTop,{passive:true});
-  window.addEventListener('resize',function(){bar();syncTop()});
+  window.addEventListener('orientationchange',function(){ setTimeout(function(){ setH(); bar(); syncTop(); },450); });
+  mq.addEventListener('change',function(){ setH(); bar(); syncTop(); });
 })();
 
 // 4) menu: accordion on mobile (first part open), all open on desktop; tabs open their part
@@ -1461,7 +1464,6 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
     else{
       v.addEventListener('loadeddata',tryPlay,{once:true});
       v.addEventListener('canplay',tryPlay,{once:true});
-      try{ v.load(); }catch(e){}
       tryPlay();
     }
   }
@@ -1487,7 +1489,7 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
         if(e.isIntersecting) kick(it.v);
         // no pause on leave — avoids bounce; video just keeps looping quietly
       });
-    },{threshold:0.01, rootMargin:'200px 0px'});
+    },{threshold:0.01, rootMargin:'40px 0px'});
     items.forEach(function(it){ io.observe(it.el); });
   } else {
     vids.forEach(kick);
@@ -1495,32 +1497,49 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   kickVisible();
   window.addEventListener('pageshow',kickVisible);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) kickVisible(); });
-  // unlock muted autoplay after first gesture (no pause/resume cycle)
+  // unlock muted autoplay once after first gesture — every-touch kick was janking 마무리 구간
   function unlock(){ kickVisible(); }
-  window.addEventListener('touchstart',unlock,{passive:true});
-  window.addEventListener('touchend',unlock,{passive:true});
-  window.addEventListener('scroll',function(){ kickVisible(); },{passive:true});
+  window.addEventListener('touchstart',unlock,{passive:true,once:true});
+  window.addEventListener('touchend',unlock,{passive:true,once:true});
 })();
 
-// visit map — Naver Dynamic Map
+// visit map — mobile: static pin only; desktop: Naver Dynamic Map
 (function(){
   var box=document.getElementById('nmap');
   if(!box) return;
   var KEY='cdvnfg1kht';
-  var started=false, ready=false, map=null;
   function pinHtml(){
     return '<div class="nmap-pin"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M8 8.5 11 14l-1.2 5.5M16 8.5 13 14l1.2 5.5M11 14h2"/></svg></span><span class="name">디어리</span></div>';
   }
+  // mobile live map was the main remaining bounce source in 오시는 길↔마무리
+  if(window.matchMedia('(max-width:768px)').matches){
+    box.innerHTML='<div class="nmap-fallback">'+pinHtml()+'</div>';
+    return;
+  }
+  var started=false, ready=false, map=null, fitTimer=null, lastW=0, lastH=0;
+  function measure(){
+    var host=box.parentElement||box;
+    return {w:Math.round(host.clientWidth), h:Math.round(host.clientHeight)};
+  }
   function fit(){
     if(!map||!window.naver||!naver.maps) return;
-    var w=Math.round(box.clientWidth), h=Math.round(box.clientHeight);
-    if(!w||!h) return;
-    map.setSize(new naver.maps.Size(w,h));
-    try{ naver.maps.Event.trigger(map,'resize'); }catch(e){}
+    var s=measure();
+    if(!s.w||!s.h) return;
+    if(s.w===lastW && s.h===lastH) return;
+    lastW=s.w; lastH=s.h;
+    box.style.width=s.w+'px';
+    box.style.height=s.h+'px';
+    map.setSize(new naver.maps.Size(s.w,s.h));
+  }
+  function fitDebounced(){
+    clearTimeout(fitTimer);
+    fitTimer=setTimeout(fit,150);
   }
   function initMap(){
     if(ready||!window.naver||!naver.maps) return;
     ready=true;
+    var s=measure();
+    if(s.w&&s.h){ box.style.width=s.w+'px'; box.style.height=s.h+'px'; lastW=s.w; lastH=s.h; }
     var center=new naver.maps.LatLng(37.5494276,126.9379648);
     map=new naver.maps.Map(box,{
       center:center,
@@ -1530,6 +1549,9 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
       zoomControl:true,
       zoomControlOptions:{position:naver.maps.Position.TOP_LEFT},
       scrollWheel:false,
+      draggable:true,
+      pinchZoom:true,
+      keyboardShortcuts:false,
       scaleControl:false,
       mapDataControl:false,
       logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}
@@ -1544,19 +1566,12 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
         anchor:new naver.maps.Point(44,48)
       }
     });
-    fit();
-    [60,200,500,1000].forEach(function(ms){ setTimeout(fit,ms); });
-    window.addEventListener('resize',fit);
-    window.addEventListener('orientationchange',function(){ setTimeout(fit,200); });
-    if(window.visualViewport){
-      window.visualViewport.addEventListener('resize',fit);
-    }
-    if('ResizeObserver' in window){
-      new ResizeObserver(function(){ fit(); }).observe(box.parentElement||box);
-    }
+    setTimeout(fit,120);
+    window.addEventListener('resize',fitDebounced);
+    window.addEventListener('orientationchange',function(){ setTimeout(fit,250); });
   }
   window.navermap_authFailure=function(){
-    box.innerHTML='<p style="padding:24px;text-align:center;color:#5c5854;font-size:14px">지도를 불러오지 못했어요. 도메인 등록을 확인해 주세요.</p>';
+    box.innerHTML='<div class="nmap-fallback">'+pinHtml()+'</div>';
   };
   function boot(){
     if(started) return; started=true;
@@ -1565,16 +1580,16 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
     js.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(KEY);
     js.onload=function(){ initMap(); };
     js.onerror=function(){
-      box.innerHTML='<p style="padding:24px;text-align:center;color:#5c5854;font-size:14px">네이버 지도를 불러오지 못했어요.</p>';
+      box.innerHTML='<div class="nmap-fallback">'+pinHtml()+'</div>';
     };
     document.head.appendChild(js);
   }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(ents){
-      if(ents.some(function(e){return e.isIntersecting})){ boot(); io.disconnect(); }
-    },{rootMargin:'240px'});
-    io.observe(box);
-  } else { boot(); }
+  function scheduleBoot(){
+    if('requestIdleCallback' in window) requestIdleCallback(function(){ boot(); },{timeout:2500});
+    else setTimeout(boot,800);
+  }
+  if(document.readyState==='complete') scheduleBoot();
+  else window.addEventListener('load',scheduleBoot);
 })();
 </script>
 </body>
