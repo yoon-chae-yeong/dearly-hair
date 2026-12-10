@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -73,7 +73,7 @@ ul,ol{list-style:none}
 .cap{font-size:var(--fs-cap);color:var(--muted);line-height:1.6}
 
 /* section frame */
-section{padding:var(--s7) 0}
+section{padding:calc(var(--s7) + var(--s2)) 0}
 .sec-head{text-align:center;max-width:var(--text);margin:0 auto var(--s5)}
 .sec-head .display{margin-top:var(--s1)}
 .sec-head .body{margin-top:var(--s2)}
@@ -181,16 +181,19 @@ section.hero{padding:0}
 .concerns li{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);text-align:left;font-size:15px}
 .concerns li svg{flex:none;width:20px;height:20px;color:var(--ink)}
 .mark{font-weight:700;background-image:linear-gradient(transparent 64%,#f3cfc8 64%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sec-green .mark{background-image:linear-gradient(transparent 64%,rgba(159,208,196,.28) 64%)}
+.rcard .mark{font-weight:inherit}
 .q-lead{margin:var(--s3) 0 var(--s3);font-size:var(--fs-title);font-weight:700}
 
 /* ---------- why ---------- */
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);max-width:880px;margin:0 auto}
-.why-card{background:#f5f4f2;border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s4)}
-.why-card .n{font-size:var(--fs-cap);font-weight:700;color:var(--muted);letter-spacing:.1em}
-.why-card .title{margin-top:var(--s1)}
-.why-card .body{margin-top:var(--s1)}
+.why-card{background:#fcfbf9;border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s4)}
+.why-card .n{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.16em}
+.why-card .title{margin-top:var(--s2);font-size:clamp(17px,2.1vw,19px);font-weight:700;letter-spacing:-.025em;line-height:1.4}
+.why-card .body{margin-top:var(--s2);font-size:15px;line-height:1.8;color:var(--muted)}
+.why-card .mark{font-weight:600}
 .so{text-align:center;margin-top:var(--s3);margin-bottom:0;font-size:var(--fs-title)}
-.so b{font-weight:700}
+.so b{font-weight:700;background-image:linear-gradient(transparent 64%,#f3cfc8 64%)}
 #section04{padding-bottom:var(--s4)}
 
 /* ---------- turning point + director ---------- */
@@ -453,9 +456,15 @@ section.hero{padding:0}
 .gsteps .g-body{flex:1;min-width:0}
 .gsteps strong{font-size:15px}
 .gsteps .cap{margin-top:2px}
-.gsteps .g-kakao{flex:none;display:inline-flex;align-self:flex-start;margin-top:1px;line-height:0;transition:transform .15s,opacity .15s}
-.gsteps .g-kakao:hover{transform:scale(1.05);opacity:.92}
-.gsteps .g-kakao img{width:52px;height:auto;display:block}
+.gsteps .g-kakao{position:relative;flex:none;display:inline-flex;align-self:flex-start;margin-top:2px;line-height:0;overflow:hidden;border-radius:8px;animation:kakao-pulse 1.8s ease-in-out infinite}
+.gsteps .g-kakao::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%) skewX(-18deg);animation:kakao-shine 2.4s ease-in-out infinite;pointer-events:none}
+.gsteps .g-kakao:hover{filter:brightness(1.05)}
+.gsteps .g-kakao img{width:36px;height:auto;display:block}
+@keyframes kakao-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)} }
+@keyframes kakao-shine{0%,45%{transform:translateX(-130%) skewX(-18deg)}75%,100%{transform:translateX(140%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){
+  .gsteps .g-kakao,.gsteps .g-kakao::after{animation:none}
+}
 .gift-box .btn-row{justify-content:center;margin-top:var(--s3)}
 .gift-box .cap.small{margin-top:var(--s3)}
 
@@ -488,7 +497,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 @media (max-width:768px){
   :root{--fs-title:18px}
   html{scroll-padding-top:112px}
-  section{padding:var(--s6) 0}
+  section{padding:calc(var(--s6) + var(--s2)) 0}
   .wrap{padding:0 20px}
   .sec-head{margin-bottom:var(--s4)}
 
@@ -496,7 +505,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .logo{width:30px;margin:var(--s1) auto}
   nav.gnb{border-top:1px solid var(--line);overflow-x:auto}
   nav.gnb .row{width:max-content;min-width:100%;box-sizing:border-box;justify-content:space-between;gap:12px;padding:0 16px}
-  nav.gnb a{padding:12px 0;flex:none;white-space:nowrap;font-size:clamp(11px,3.05vw,13px)}
+  nav.gnb a{padding:12px 0;flex:none;white-space:nowrap;font-size:clamp(13px,3.5vw,15px)}
   .top-cta{display:none}
   header.top.is-hidden{transform:translateY(-100%)}
 
@@ -598,11 +607,11 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .foot-in .links{margin-left:0}
 
   /* floating bar: same button system, equal height, one accent */
-  :root{--fbar-space:calc(88px + env(safe-area-inset-bottom,0px))}
-  .fbar{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(255,255,255,.97) 72%,rgba(255,255,255,.55) 90%,transparent);pointer-events:none}
+  :root{--fbar-space:calc(96px + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px))}
+  .fbar{display:grid;grid-template-columns:52px 1fr 1.4fr;gap:var(--s1);position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px));z-index:60;padding:10px 16px 12px;background:linear-gradient(to top,rgba(255,255,255,.97) 72%,rgba(255,255,255,.55) 90%,transparent);pointer-events:none}
   .fbar .btn{pointer-events:auto}
   .fbar{transition:transform .25s ease,opacity .25s ease}
-  .fbar.is-off{transform:translateY(110%);opacity:0}
+  .fbar.is-off{transform:translateY(calc(110% + env(safe-area-inset-bottom,0px) + var(--browser-ui-bottom,0px)));opacity:0}
   .fbar.is-off .btn{pointer-events:none}
   .fbar .btn{height:52px;padding:0 var(--s1);font-size:15px}
   .fbar .call{padding:0}
@@ -627,7 +636,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 /* short mobile viewport (landscape / reduced height) */
 @media (max-width:768px) and (max-height:700px){
   :root{--fbar-space:0px}
-  section{padding:var(--s5) 0}
+  section{padding:calc(var(--s5) + var(--s1)) 0}
   .sec-head{margin-bottom:var(--s3)}
   .hero{height:calc(100svh - var(--hdr-h,92px));min-height:0}
   .hero .frame{height:calc(100% - 48px)}
@@ -744,7 +753,7 @@ body > .closing::after{
       <ul class="quotes" aria-label="방문 고객이 남긴 변화">
         <li class="quote">“태어나서 <span class="mark">이런 머릿결 처음 가져봐요</span>”<span class="cap">염색 · 클리닉 고객</span></li>
         <li class="quote">“모발이 이전보다 <span class="mark">찰랑거리게 바뀌었어요</span>”<span class="cap">모발 케어 고객</span></li>
-        <li class="quote">“두피도 모발도 오랜만에 <span class="mark">숨 쉬는 기분</span>”<span class="cap">헤드스파 고객</span></li>
+        <li class="quote">“<span class="mark">두피</span>도 <span class="mark">모발</span>도 오랜만에 <span class="mark">숨 쉬는 기분</span>”<span class="cap">헤드스파 고객</span></li>
       </ul>
     </div>
     <a class="hint" href="#gift"><span class="tag">중요</span><span class="txt">끝까지 보시면 <b>숨은 혜택</b>이 있어요</span><span class="arr"><span class="arr-t">혜택 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
@@ -783,8 +792,16 @@ body > .closing::after{
       <h2 class="display">그동안 왜 달라지지 않았을까요</h2>
     </div>
     <div class="why-grid">
-      <div class="why-card"><span class="n">01</span><h3 class="title">내 이야기는 늘 짧게 끝났습니다</h3><p class="body">다음 손님이 기다리는 의자 위에서, 원하는 스타일도 평소의 불편함도 충분히 말하지 못한 채 시술이 시작되곤 했습니다.</p></div>
-      <div class="why-card"><span class="n">02</span><h3 class="title">내 모발을 모른 채 반복된 시술</h3><p class="body">지난 시술 이력과 평소 손질 습관을 살피지 않으면, 같은 시술을 받아도 같은 고민이 다시 돌아오기 쉽습니다.</p></div>
+      <div class="why-card">
+        <span class="n">01</span>
+        <h3 class="title">내 이야기는 늘 짧게 끝났습니다</h3>
+        <p class="body">다음 손님이 기다리는 의자 위에서, 원하는 스타일도 평소의 불편함도 <span class="mark">충분히 말하지 못한 채</span> 시술이 시작되곤 했습니다.</p>
+      </div>
+      <div class="why-card">
+        <span class="n">02</span>
+        <h3 class="title">내 모발을 모른 채 반복된 시술</h3>
+        <p class="body">지난 시술 이력과 평소 손질 습관을 살피지 않으면, 같은 시술을 받아도 <span class="mark">같은 고민이 다시 돌아오기</span> 쉽습니다.</p>
+      </div>
     </div>
     <p class="so">그래서 디어리는, <b>처음부터 다르게</b> 시작합니다.</p>
   </div>
@@ -915,7 +932,7 @@ body > .closing::after{
       </figure>
       <figure class="case">
         <div class="ba">
-          <div class="ph"><video src="images/case4.mp4" poster="images/case4.jpg" autoplay muted loop playsinline aria-label="케어염색 1번째, 2번째, 3번째 방문 때 머릿결이 달라지는 과정"></video></div>
+          <div class="ph"><video src="images/case4.mp4" poster="images/case4.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="케어염색 1번째, 2번째, 3번째 방문 때 머릿결이 달라지는 과정"></video></div>
           <span class="lbl c">1 → 2 → 3회 방문</span>
         </div>
         <figcaption><span class="count">4 / 4</span><span class="eyebrow">Case 04</span><h3>디어리에 3번 오시면 일어나는 변화</h3><p class="cap">케어염색 3회차, 방문할수록 차분해지고 윤기가 차오르는 머릿결</p></figcaption>
@@ -960,12 +977,12 @@ body > .closing::after{
       </div>
     </div>
     <div class="rgrid">
-      <div class="rcard"><p>“태어나서 이런 머릿결 처음 가져봐요. 머릿결에도, 제품 연구에도 진심인 원장님이에요.”</p><span class="cap">염색 · 클리닉</span></div>
-      <div class="rcard"><p>“관리 방법도 상세히 알려주시고 드라이할 때 꿀팁도 많이 주셨어요. 실제 머릿결도 너무 만족스러워요.”</p><span class="cap">모발 케어 · 커트</span></div>
-      <div class="rcard"><p>“아로마 테라피와 수기 관리 덕분에 두피도 모발도 오랜만에 숨 쉬는 기분이었어요. 마지막에 얼굴형에 맞게 커트까지.”</p><span class="cap">헤드스파 · 커트</span></div>
-      <div class="rcard"><p>“너무 꼼꼼하게 상담해 주시고, 창밖 숲길뷰가 기가 막혀요. 관리받으러 온 건지 카페에 온 건지 1석 2조였네요.”</p><span class="cap">염색 · 클리닉 · 커트</span></div>
-      <div class="rcard"><p>“여성 전용 1인 프라이빗 공간이라 힐링하고 갑니다. 과한 권유 없이 두피도 모발도 케어 잘 받았어요.”</p><span class="cap">두피 케어</span></div>
-      <div class="rcard"><p>“앉은 자리에서 샴푸까지 해주시니 정말 편안했어요. 머리하는 게 피곤하지 않고 힐링이 되는 곳입니다.”</p><span class="cap">컬러</span></div>
+      <div class="rcard"><p>“태어나서 <span class="mark">이런 머릿결 처음 가져봐요</span>. 머릿결에도, 제품 연구에도 <span class="mark">진심인 원장님</span>이에요.”</p><span class="cap">염색 · 클리닉</span></div>
+      <div class="rcard"><p>“<span class="mark">관리 방법도 상세히</span> 알려주시고 드라이할 때 꿀팁도 많이 주셨어요. 실제 머릿결도 <span class="mark">너무 만족스러워요</span>.”</p><span class="cap">모발 케어 · 커트</span></div>
+      <div class="rcard"><p>“아로마 테라피와 수기 관리 덕분에 두피도 모발도 오랜만에 <span class="mark">숨 쉬는 기분</span>이었어요. 마지막에 <span class="mark">얼굴형에 맞게 커트</span>까지.”</p><span class="cap">헤드스파 · 커트</span></div>
+      <div class="rcard"><p>“너무 <span class="mark">꼼꼼하게 상담</span>해 주시고, 창밖 숲길뷰가 기가 막혀요. 관리받으러 온 건지 카페에 온 건지 <span class="mark">1석 2조</span>였네요.”</p><span class="cap">염색 · 클리닉 · 커트</span></div>
+      <div class="rcard"><p>“여성 전용 <span class="mark">1인 프라이빗</span> 공간이라 힐링하고 갑니다. <span class="mark">과한 권유 없이</span> 두피도 모발도 케어 잘 받았어요.”</p><span class="cap">두피 케어</span></div>
+      <div class="rcard"><p>“<span class="mark">앉은 자리에서 샴푸까지</span> 해주시니 정말 편안했어요. 머리하는 게 피곤하지 않고 <span class="mark">힐링이 되는 곳</span>입니다.”</p><span class="cap">컬러</span></div>
     </div>
     <div class="cases-dots rev-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="cap rev-src">네이버 플레이스 방문자 리뷰 일부 발췌 · <a href="https://m.place.naver.com/hairshop/2060084943/review/visitor" target="_blank" rel="noopener">전체 리뷰 보기</a></p>
@@ -1134,7 +1151,7 @@ body > .closing::after{
 <!-- section19: closing -->
 <section id="section19" class="closing sec-green">
   <div class="closing-media" aria-hidden="true">
-    <video src="images/closing.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    <video src="images/closing.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
   </div>
   <div class="wrap">
     <img class="logo2" src="images/logo.png" alt="Dearly for hair">
@@ -1186,7 +1203,7 @@ body > .closing::after{
       <h2 class="title">끝까지 봐 주셔서 감사해요.<br>숨은 혜택을 찾으셨어요.</h2>
       <p class="off">첫 방문 시술 <b>10% 할인</b></p>
       <ol class="gsteps">
-        <li><span class="k">1</span><div class="g-body"><strong>디어리 카카오톡 채널 추가</strong><p class="cap">채널을 추가하시면 이벤트와 예약 소식을 가장 먼저 받아 보실 수 있어요.</p></div><a class="g-kakao" href="https://pf.kakao.com/_nxgFBX" target="_blank" rel="noopener" aria-label="카카오톡 채널 추가하기"><img src="images/kakao-channel-add.png" alt="채널 추가" width="52" height="28"></a></li>
+        <li><span class="k">1</span><div class="g-body"><strong>디어리 카카오톡 채널 추가</strong><p class="cap">채널을 추가하시면 이벤트와 예약 소식을 가장 먼저 받아 보실 수 있어요.</p></div><a class="g-kakao" href="https://pf.kakao.com/_nxgFBX" target="_blank" rel="noopener" aria-label="카카오톡 채널 추가하기"><img src="images/kakao-channel-add.png" alt="채널 추가" width="36" height="30"></a></li>
         <li><span class="k">2</span><div class="g-body"><strong>예약할 때 “홈페이지 보고 왔어요”</strong><p class="cap">네이버 예약은 요청사항에, 카카오톡은 첫 메시지에 적어 주세요.</p></div></li>
       </ol>
       <p class="cap small">예약은 화면 아래 버튼이나 위의 <span class="nw">예약·문의에서</span> 할 수 있어요.<br>첫 방문 고객님 1회 · 채널 추가 후 예약 시 적용 · 자세한 조건은 예약 시 안내해 드립니다.</p>
@@ -1358,28 +1375,32 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 })();
 
-// mobile hero: full screen, small scroll glides past it (and back)
+// mobile: header height + floating bar visibility + browser chrome offset
 (function(){
-  var hero=document.querySelector('.hero'), hdr=document.querySelector('header.top'), busy=false, lastY=window.scrollY;
+  var hero=document.querySelector('.hero'), hdr=document.querySelector('header.top');
   function setH(){document.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
   setH(); window.addEventListener('resize',setH);
-  function end(){return hero.offsetTop+hero.offsetHeight}
+  function setBrowserUi(){
+    var vv=window.visualViewport;
+    if(!vv){document.documentElement.style.setProperty('--browser-ui-bottom','0px');return}
+    var gap=Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    document.documentElement.style.setProperty('--browser-ui-bottom', gap+'px');
+  }
+  setBrowserUi();
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',setBrowserUi);
+    window.visualViewport.addEventListener('scroll',setBrowserUi);
+  }
+  window.addEventListener('resize',setBrowserUi);
   var fbar=document.querySelector('.fbar');
   function bar(){
-    if(!fbar) return;
+    if(!fbar||!hero) return;
     var short=window.matchMedia('(max-width:768px) and (max-height:700px)').matches;
-    var hide=short || (mq.matches && window.scrollY < end()-hdr.offsetHeight-10);
+    var end=hero.offsetTop+hero.offsetHeight;
+    var hide=short || (mq.matches && window.scrollY < end-hdr.offsetHeight-10);
     fbar.classList.toggle('is-off', hide);
   }
   bar(); window.addEventListener('scroll',bar,{passive:true}); window.addEventListener('resize',bar);
-  function go(y){busy=true; window.scrollTo({top:y,behavior:reduce?'auto':'smooth'}); setTimeout(function(){busy=false;lastY=window.scrollY},700)}
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY, e=end();
-    if(!mq.matches||busy){lastY=y;return}
-    if(y>lastY && lastY<8 && y<e-40) go(e);            // leaving the top -> jump below the photo
-    else if(y<lastY && y<e-40 && y>0 && lastY<=e+4) go(0); // coming back up into the photo -> back to top
-    lastY=y;
-  },{passive:true});
 })();
 
 // 4) menu: accordion on mobile (first part open), all open on desktop; tabs open their part
@@ -1390,6 +1411,40 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   parts.forEach(function(p){ p.querySelector('summary').addEventListener('click',function(e){ if(!mq.matches) e.preventDefault(); }); });
   document.querySelectorAll('.seg a').forEach(function(a){
     a.addEventListener('click',function(){ var t=document.querySelector(a.getAttribute('href')); if(t) t.open=true; });
+  });
+})();
+
+// autoplay muted videos when visible (iOS/Safari friendly)
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.closing-media video, .case video'));
+  if(!vids.length) return;
+  function kick(v){
+    v.muted=true;
+    v.defaultMuted=true;
+    v.playsInline=true;
+    v.setAttribute('muted','');
+    v.setAttribute('playsinline','');
+    v.setAttribute('webkit-playsinline','');
+    var p=v.play();
+    if(p&&p.catch) p.catch(function(){});
+  }
+  if(!('IntersectionObserver' in window)){
+    vids.forEach(kick);
+    return;
+  }
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(e){
+      if(e.isIntersecting) kick(e.target);
+      else e.target.pause();
+    });
+  },{threshold:0.2, rootMargin:'80px'});
+  vids.forEach(function(v){ io.observe(v); });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) return;
+    vids.forEach(function(v){
+      var r=v.getBoundingClientRect();
+      if(r.bottom>0 && r.top<window.innerHeight) kick(v);
+    });
   });
 })();
 
