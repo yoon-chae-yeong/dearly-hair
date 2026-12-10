@@ -26,6 +26,7 @@
 <meta name="twitter:description" content="경의선숲길 옆 1인 프라이빗 미용실. 헤드스파·두피클리닉·볼륨매직·염색.">
 <meta name="twitter:image" content="images/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 /* =========================================================
    DESIGN TOKENS
@@ -147,18 +148,30 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .quotes{display:flex;flex-direction:column;gap:var(--s1)}
 .quote{background:var(--soft);border-radius:var(--r-card);padding:var(--s2) var(--s3);font-size:15px;line-height:1.6}
 .quote .cap{display:block;margin-top:4px}
-.hint{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s5);padding:var(--s2) var(--s3);border:1px solid #ecd9d4;background:#fbf4f2;border-radius:var(--r-card);font-size:15px}
+.js .quote,
+.js .concerns li,
+.js .why-card{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.js .quote.is-in,
+.js .concerns li.is-in,
+.js .why-card.is-in{opacity:1;transform:none}
+.hint{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s5);padding:var(--s2) var(--s3);border:1px solid #ecd9d4;background:#fbf4f2;border-radius:var(--r-card);font-size:15px;animation:hint-twinkle 1.1s ease-in-out infinite}
 .hint .tag{flex:none;background:var(--point);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
 .hint b{color:var(--point);font-weight:600}
 .hint .txt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hint .arr{margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:var(--point);font-weight:600;font-size:var(--fs-cap);white-space:nowrap}
 .hint .arr svg{width:16px;height:16px}
+@keyframes hint-twinkle{
+  0%,100%{border-color:#ecd9d4;box-shadow:none}
+  40%{border-color:#c97868;box-shadow:0 0 6px rgba(177,74,58,.22), inset 0 0 0 1px rgba(177,74,58,.28)}
+  55%{border-color:#ecd9d4;box-shadow:none}
+}
 
 /* about + concerns */
 .about{text-align:center}
 .concerns{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);max-width:880px;margin:0 auto}
 .concerns li{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);text-align:left;font-size:15px}
 .concerns li svg{flex:none;width:20px;height:20px;color:var(--ink)}
+.mark{font-weight:700;background-image:linear-gradient(transparent 64%,#f3cfc8 64%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .q-lead{margin:var(--s5) 0 var(--s3);font-size:var(--fs-title);font-weight:700}
 
 /* ---------- why ---------- */
@@ -401,8 +414,13 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 /* ---------- floating bar (mobile) ---------- */
 .fbar{display:none}
 
-/* no scroll-reveal: content is visible immediately */
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  .js .quote,
+  .js .concerns li,
+  .js .why-card{opacity:1;transform:none}
+  .hint{animation:none;border-color:#ecd9d4;box-shadow:none}
+  *{transition:none!important;animation:none!important;scroll-behavior:auto}
+}
 
 /* ---------- tablet ---------- */
 @media (max-width:960px){
@@ -610,12 +628,12 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     </div>
     <p class="q-lead">혹시, 이런 고민 있으셨나요?</p>
     <ul class="concerns">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>푸석하고 건조한 머릿결</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>정돈되지 않는 곱슬</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>볼륨 없이 가라앉는 머리</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>갈라지는 모발 끝</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>드라이해도 부스스한 머리</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>내 모발에 맞는 관리법을 모르겠다</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="mark">푸석하고 건조한</span> 머릿결</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>정돈되지 않는 <span class="mark">곱슬</span></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>볼륨 없이 <span class="mark">가라앉는</span> 머리</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="mark">갈라지는</span> 모발 끝</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>드라이해도 <span class="mark">부스스한</span> 머리</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>내 모발에 맞는 <span class="mark">관리법을 모르겠다</span></span></li>
     </ul>
   </div>
 </section>
@@ -1070,6 +1088,44 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 var mq=window.matchMedia('(max-width:768px)');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// scroll reveal: quotes, concerns, why-cards (replay on re-enter)
+(function(){
+  var groups=[
+    [].slice.call(document.querySelectorAll('.quotes .quote')),
+    [].slice.call(document.querySelectorAll('.concerns li')),
+    [].slice.call(document.querySelectorAll('.why-card'))
+  ].filter(function(g){return g.length});
+  if(!groups.length) return;
+  if(reduce||!('IntersectionObserver' in window)){
+    groups.forEach(function(g){g.forEach(function(el){el.classList.add('is-in')})});
+    return;
+  }
+  var timers=new WeakMap();
+  function indexOf(el){
+    for(var g=0;g<groups.length;g++){
+      var i=groups[g].indexOf(el);
+      if(i>=0) return i;
+    }
+    return 0;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var el=e.target, t=timers.get(el);
+      if(t){clearTimeout(t);timers.delete(el)}
+      if(e.isIntersecting){
+        t=setTimeout(function(){el.classList.add('is-in');timers.delete(el)}, indexOf(el)*120);
+        timers.set(el,t);
+      }else{
+        el.style.transition='none';
+        el.classList.remove('is-in');
+        void el.offsetWidth;
+        el.style.transition='';
+      }
+    });
+  },{threshold:.2, rootMargin:'0px 0px -6% 0px'});
+  groups.forEach(function(g){g.forEach(function(el){io.observe(el)})});
+})();
 
 // 2) mobile: hide header while scrolling down, show on scroll up
 (function(){
