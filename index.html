@@ -111,6 +111,8 @@ section{padding:var(--s7) 0}
 .bi svg{width:12px;height:12px}
 .kk{width:22px;height:22px;border-radius:50%;background:var(--kakao);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .kk svg{width:12px;height:12px}
+.nn{width:22px;height:22px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.nn .nv{width:12px;height:12px;color:#fff}
 .ico{width:18px;height:18px;flex:none}
 
 /* ---------- header ---------- */
@@ -144,11 +146,11 @@ section.hero{padding:0}
 .intro{padding-top:0;padding-bottom:var(--s7)}
 .section-pack{padding-top:0}
 .intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s6);align-items:start}
-.pin{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:var(--fs-cap);font-weight:600;color:var(--ink)}
-.pin svg{width:14px;height:14px;color:var(--point)}
+.pin{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600;color:var(--ink)}
+.pin svg{width:12px;height:12px;color:var(--point)}
 .pin:hover{background:#ecebe8}
 .intro h1{margin-top:var(--s2)}
-.intro .lead{margin-top:var(--s3);font-size:18px;font-weight:600;line-height:1.6}
+.intro .lead{margin-top:var(--s3);font-size:16px;font-weight:600;line-height:1.6}
 .intro .body{margin-top:var(--s2)}
 .intro .btn-row{margin-top:var(--s4)}
 .quotes{display:flex;flex-direction:column;gap:var(--s1)}
@@ -174,11 +176,12 @@ section.hero{padding:0}
 
 /* about + concerns */
 .about{text-align:center}
+.about-lead{font-size:14.5px;line-height:1.7}
 .concerns{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);max-width:880px;margin:0 auto}
 .concerns li{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3);text-align:left;font-size:15px}
 .concerns li svg{flex:none;width:20px;height:20px;color:var(--ink)}
 .mark{font-weight:700;background-image:linear-gradient(transparent 64%,#f3cfc8 64%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.q-lead{margin:var(--s5) 0 var(--s3);font-size:var(--fs-title);font-weight:700}
+.q-lead{margin:var(--s3) 0 var(--s3);font-size:var(--fs-title);font-weight:700}
 
 /* ---------- why ---------- */
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);max-width:880px;margin:0 auto}
@@ -186,8 +189,9 @@ section.hero{padding:0}
 .why-card .n{font-size:var(--fs-cap);font-weight:700;color:var(--muted);letter-spacing:.1em}
 .why-card .title{margin-top:var(--s1)}
 .why-card .body{margin-top:var(--s1)}
-.so{text-align:center;margin-top:var(--s5);font-size:var(--fs-title)}
+.so{text-align:center;margin-top:var(--s3);margin-bottom:0;font-size:var(--fs-title)}
 .so b{font-weight:700}
+#section04{padding-bottom:var(--s4)}
 
 /* ---------- turning point + director ---------- */
 .turn{text-align:center}
@@ -226,14 +230,14 @@ section.hero{padding:0}
 .guarantee::after{content:"";position:absolute;top:0;left:0;width:42%;height:100%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%);transform:translateX(-140%) skewX(-16deg);animation:guarantee-shine 4.8s ease-in-out infinite;pointer-events:none;z-index:0}
 @keyframes guarantee-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes guarantee-shine{0%,55%{transform:translateX(-140%) skewX(-16deg)}85%,100%{transform:translateX(320%) skewX(-16deg)}}
-.badge{--seal:#d4c3a1;--seal-soft:rgba(212,195,161,.35);position:relative;z-index:1;text-align:center;width:172px;height:172px;border-radius:50%;border:1px solid var(--seal);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,#2a3a34 0%,#16211d 72%);box-shadow:0 0 0 1px rgba(212,195,161,.2),inset 0 0 0 6px #16211d,inset 0 0 0 7px var(--seal-soft),inset 0 0 0 11px #16211d,inset 0 0 0 12px rgba(212,195,161,.55),inset 0 18px 28px rgba(255,255,255,.04)}
-.badge::before,.badge::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--seal);opacity:.85}
+.badge{--seal:#d4c3a1;--seal-soft:rgba(212,195,161,.45);position:relative;z-index:1;text-align:center;width:172px;height:172px;border-radius:50%;border:2px solid var(--seal);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,#2a3a34 0%,#16211d 72%);box-shadow:0 0 0 1px rgba(212,195,161,.25),inset 0 0 0 5px #16211d,inset 0 0 0 7.5px var(--seal-soft),inset 0 0 0 10px #16211d,inset 0 0 0 12.5px rgba(212,195,161,.7),inset 0 18px 28px rgba(255,255,255,.04)}
+.badge::before,.badge::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--seal);opacity:.95}
 .badge::before{top:22px}
 .badge::after{bottom:22px}
-.badge strong{position:relative;font-size:52px;font-weight:200;line-height:1;letter-spacing:-.045em;background:linear-gradient(180deg,#f7f1e6 12%,#d4c3a1 55%,#b8a47e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge strong{position:relative;font-size:52px;font-weight:500;line-height:1;letter-spacing:-.045em;background:linear-gradient(180deg,#f7f1e6 12%,#d4c3a1 55%,#b8a47e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .badge .badge-meta{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:8px;padding-top:8px}
-.badge .badge-meta::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--seal),transparent)}
-.badge .badge-meta span{font-size:9px;letter-spacing:.32em;color:#e6d8bc;font-weight:600}
+.badge .badge-meta::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,transparent,var(--seal),transparent)}
+.badge .badge-meta span{font-size:9px;letter-spacing:.32em;color:#e6d8bc;font-weight:700}
 .guarantee-copy{position:relative;z-index:1;min-width:0}
 .guarantee .eyebrow{color:var(--g-mint)}
 .guarantee .btn-secondary{background:transparent}
@@ -245,11 +249,13 @@ section.hero{padding:0}
 .guarantee .btn-row{margin-top:var(--s4)}
 .guarantee .cap{color:rgba(179,194,188,.78);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(159,208,196,.16);font-size:12px;line-height:1.65}
 #style{padding-bottom:var(--s5)}
+#style .sec-head{margin-bottom:calc(var(--s5) * 2 / 3)}
+#style .sec-head .display{margin-top:0}
 #guarantee{padding-top:var(--s5)}
 
 /* ---------- before & after ---------- */
 .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
-.case .ba{position:relative;aspect-ratio:9/15;border-radius:999px 999px var(--r-card) var(--r-card);overflow:hidden;user-select:none;touch-action:pan-y;background:var(--soft)}
+.case .ba{position:relative;aspect-ratio:9/12;border-radius:999px 999px var(--r-card) var(--r-card);overflow:hidden;user-select:none;touch-action:pan-y;background:var(--soft)}
 .case .ba .ph{position:absolute;inset:0}
 .case .ba .after{z-index:1}
 .case .ba .before{z-index:2;clip-path:inset(0 50% 0 0)}
@@ -308,14 +314,14 @@ section.hero{padding:0}
 .rev-src a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- menu ---------- */
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-card);padding:4px;max-width:880px;margin:0 auto var(--s4)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-card);padding:4px;max-width:880px;margin:0 auto var(--s2)}
 .seg a{border-radius:12px;padding:12px var(--s1);text-align:center;transition:background .15s}
 .seg a:hover{background:#ecebe8}
 .seg a.on{background:var(--bg);box-shadow:0 0 0 1px var(--line)}
 .seg b{display:block;font-size:15px;font-weight:600}
 .seg small{font-size:12px;color:var(--muted)}
-.parts{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
-.part{background:#f5f4f2;border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden}
+.parts{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s2)}
+.part{background:#fcfcfb;border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden}
 .part-head{display:flex;align-items:baseline;gap:12px;padding:var(--s3) var(--s4);background:#ecebe8;border-bottom:1px solid var(--line)}
 .part-head .eyebrow{font-size:12px}
 .part-head{cursor:default;list-style:none}
@@ -342,7 +348,7 @@ section.hero{padding:0}
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .room{display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;transition:border-color .15s}
 .room:hover{border-color:var(--ink)}
-.room .ph{aspect-ratio:16/10}
+.room .ph{aspect-ratio:4/3}
 .room-info{padding:var(--s3)}
 .room .title{margin-top:4px}
 .room .body{margin-top:var(--s1);font-size:15px}
@@ -367,7 +373,7 @@ section.hero{padding:0}
 /* ---------- faq ---------- */
 .faq-list{max-width:var(--text);margin:0 auto;border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:14px 0;font-size:var(--fs-body);font-weight:600}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:17px 0;font-size:var(--fs-body);font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
@@ -375,7 +381,7 @@ section.hero{padding:0}
 .faq-toggle{gap:8px;height:40px;padding:0 18px;font-size:14px}
 .chev-s{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .faq-toggle[aria-expanded="true"] .chev-s{transform:translateY(2px) rotate(-135deg)}
-.faq details p{padding:0 0 14px;font-size:15px;color:var(--muted);line-height:1.75}
+.faq details p{padding:0 0 17px;font-size:15px;color:var(--muted);line-height:1.75}
 
 /* ---------- visit ---------- */
 .visit-grid{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start;max-width:640px;margin:0 auto}
@@ -389,6 +395,8 @@ section.hero{padding:0}
 .info dt{font-size:var(--fs-cap);color:var(--muted);font-weight:500;padding-top:12px}
 .info dd strong{display:block;font-size:15px;font-weight:600;line-height:1.45}
 .info dd .cap{display:block;margin-top:2px;font-size:13px}
+.info dd.addr strong{font-size:14px}
+.info dd.addr .cap{font-size:12px}
 .info a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .info a:hover{text-decoration-color:currentColor}
 .addr-actions{display:flex;gap:6px;flex:none}
@@ -406,6 +414,15 @@ section.hero{padding:0}
 .way strong{display:block;font-size:15px;font-weight:600;line-height:1.45}
 .way p{font-size:13px;color:var(--muted);margin-top:2px}
 .addr-actions .btn{margin-top:0;text-decoration:none}
+.visit-map{position:relative;margin:var(--s4) 0 var(--s3);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--soft);aspect-ratio:16/11;min-height:280px;max-height:420px}
+.visit-map #nmap{width:100%;height:100%}
+.nmap-pin{display:flex;flex-direction:column;align-items:center;gap:4px}
+.nmap-pin .dot{width:40px;height:40px;border-radius:50%;background:#ff7a45;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(28,28,28,.22)}
+.nmap-pin .dot svg{width:20px;height:20px}
+.nmap-pin .name{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-shadow:0 1px 0 #fff,0 0 6px #fff}
+.visit-map-link{position:absolute;right:12px;bottom:12px;z-index:1000;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;box-shadow:0 4px 14px rgba(28,28,28,.1)}
+.visit-map-link .nv{width:12px;height:12px;color:var(--accent)}
+.visit-map-link:hover{border-color:var(--ink)}
 /* ---------- closing / gift ---------- */
 .closing{text-align:center}
 .closing .logo2{width:52px;margin:0 auto}
@@ -420,11 +437,14 @@ section.hero{padding:0}
 .gift-box .off{margin-top:var(--s2);font-size:var(--fs-display);font-weight:700;letter-spacing:-.02em}
 .gift-box .off b{color:var(--point)}
 .gsteps{margin-top:var(--s4);display:grid;gap:var(--s1);text-align:left}
-.gsteps li{display:flex;gap:var(--s2);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3)}
+.gsteps li{display:flex;align-items:flex-start;gap:var(--s2);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s2) var(--s3)}
 .gsteps .k{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.gsteps .g-body{flex:1;min-width:0}
 .gsteps strong{font-size:15px}
 .gsteps .cap{margin-top:2px}
-.gsteps .btn{margin-top:var(--s2)}
+.gsteps .g-kakao{flex:none;display:inline-flex;align-items:center;justify-content:center;align-self:center;line-height:0;transition:transform .15s,opacity .15s}
+.gsteps .g-kakao:hover{transform:scale(1.05);opacity:.92}
+.gsteps .g-kakao img{width:52px;height:auto;display:block}
 .gift-box .btn-row{justify-content:center;margin-top:var(--s3)}
 .gift-box .cap.small{margin-top:var(--s3)}
 
@@ -483,7 +503,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .intro-grid > div:first-child{text-align:center}
   .intro .btn-row{display:none}
   .hide-m{display:none!important}
-  .intro .lead{font-size:17px}
+  .intro .lead{font-size:15px}
   .btn-row .btn{flex:1 1 100%}
   .menu-hint{margin-top:var(--s3)}
   .hint{margin-top:var(--s4);padding:12px var(--s2);font-size:14px;gap:10px}
@@ -503,6 +523,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .arch{max-width:none}
 
   #style{padding-bottom:var(--s4)}
+  #style .sec-head{margin-bottom:calc(var(--s4) * 2 / 3)}
   #guarantee{padding-top:var(--s4)}
   .guarantee{grid-template-columns:1fr;justify-items:center;text-align:center;padding:var(--s5) var(--s3);gap:var(--s4)}
   .guarantee::before{left:50%;transform:translateX(-50%);top:-120px}
@@ -557,7 +578,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .notice{padding:20px}
 
   .visit-grid{gap:var(--s4)}
-  .gsteps .btn{width:100%}
   .v-head{align-items:center;gap:8px}
   .addr-actions{flex-wrap:wrap;justify-content:flex-end}
 
@@ -580,17 +600,16 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 
 /* rooms: the whole section fits one phone screen above the floating buttons */
 @media (max-width:768px){
-  .rooms-sec{padding:20px 0 24px}
-  .rooms-sec .sec-head{margin-bottom:14px}
+  .rooms-sec{padding:32px 0 28px}
+  .rooms-sec .sec-head{margin-bottom:22px}
   .rooms-sec .rooms{gap:10px}
-  .rooms-sec .room .ph{aspect-ratio:auto;height:clamp(110px,calc((100svh - 500px) / 2),450px)}
+  .rooms-sec .room .ph{aspect-ratio:auto;height:clamp(140px,calc((100svh - 460px) / 2),480px)}
   .rooms-sec .room-info{padding:10px 18px 11px}
   .rooms-sec .room .title{margin-top:0;font-size:17px;line-height:1.4}
   .rooms-sec .room .body{margin-top:2px;font-size:14px;line-height:1.5}
   .rooms-sec .room .go{margin-top:6px;font-size:14px}
   .rooms-sec .rooms-note{margin-top:10px}
 }
-
 
 /* intro type hierarchy: headline > tagline > story */
 .intro .display + .lead{margin-top:var(--s3)}
@@ -601,8 +620,9 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 .visit-note{max-width:36em;margin:0 auto var(--s4);text-align:center}
 .visit-note::before{left:50%;transform:translateX(-50%)}
 @media (max-width:768px){
-  .intro .lead{font-size:16px}
+  .intro .lead{font-size:15px}
   .intro-body{font-size:14.5px}
+  .about-lead{font-size:14px}
 }
 
 /* === DEV page dividers — REMOVE LATER === */
@@ -673,9 +693,9 @@ body > .closing::after{
       <div>
         <a class="pin" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>마포 프라이빗 헤어클리닉 · 대흥역 6분</a>
         <h1 class="display">부스스함은 잠재우고,<br>꺼진 볼륨은 채우고.</h1>
-        <p class="lead">승무원들이 쉬는 날 몰래 찾는<br>비밀의 헤어클리닉, <b>디어리</b>.</p>
+        <p class="lead">승무원들이 쉬는 날 몰래 찾는 비밀의 헤어클리닉, <b>디어리</b>.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/1709121" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>네이버 예약하기</a>
+          <a class="btn btn-secondary" href="https://m.booking.naver.com/booking/13/bizes/1709121" target="_blank" rel="noopener"><span class="nn"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg></span>네이버 예약하기</a>
           <a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>카카오톡 예약</a>
         </div>
       </div>
@@ -695,7 +715,7 @@ body > .closing::after{
     <div class="sec-head" style="margin-bottom:0">
       <span class="eyebrow">Dear, you</span>
       <h2 class="display">디어리를 선택해 주셔서 감사합니다</h2>
-      <p class="body">디어리는 아름다운 머릿결을 가꾸고 싶은 분들을 위한 <span class="nw">1:1 프라이빗 모발케어 전문 미용실</span>입니다.<br><span class="nw">공덕·서강대·신촌</span> 인근에서 이런 고민을 하고 계셨다면, 지금 내 모발에 필요한 <span class="nw">관리부터 만나보세요.</span></p>
+      <p class="body about-lead">디어리는 아름다운 머릿결을 가꾸고 싶은 분들을 위한<br><b class="nw">1:1 프라이빗 모발케어 전문 미용실</b>입니다.<br><span class="nw">공덕·서강대·신촌</span> 인근에서 이런 고민을 하고 계셨다면,<br>지금 내 모발에 필요한 관리부터 만나보세요.</p>
     </div>
     <p class="q-lead">혹시, 이런 고민 있으셨나요?</p>
     <ul class="concerns">
@@ -718,7 +738,6 @@ body > .closing::after{
   </div>
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Why it never changed</span>
       <h2 class="display">그동안 왜 달라지지 않았을까요</h2>
     </div>
     <div class="why-grid">
@@ -819,7 +838,6 @@ body > .closing::after{
   </div>
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Before &amp; After</span>
       <h2 class="display">디어리의 시술 사례</h2>
     </div>
     <div class="cases">
@@ -913,42 +931,13 @@ body > .closing::after{
   </div>
 </section>
 
-<!-- section13: youtube -->
-<section id="youtube" class="section13 bg-soft">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">YouTube</span>
-      <h2 class="display">영상으로 보는 디어리</h2>
-      <p class="body">머릿결 관리 팁과 시술 이야기를 짧은 영상으로 만나 보세요.</p>
-    </div>
-    <div class="yt">
-      <div class="yt-row">
-        <a class="yt-card" href="https://www.youtube.com/shorts/p119RBzBBDs" target="_blank" rel="noopener">
-          <div class="yt-thumb"><img src="https://i.ytimg.com/vi/p119RBzBBDs/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/p119RBzBBDs/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
-          <p class="yt-title">머리 대충 말리면 곰팡이 생긴다고?!</p>
-        </a>
-        <a class="yt-card" href="https://www.youtube.com/shorts/HirtEN9LT9I" target="_blank" rel="noopener">
-          <div class="yt-thumb"><img src="https://i.ytimg.com/vi/HirtEN9LT9I/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HirtEN9LT9I/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
-          <p class="yt-title">😱여러분! 샴푸 제대로 알고 합시다 제발!</p>
-        </a>
-        <a class="yt-card" href="https://www.youtube.com/shorts/yQjKDwHLWS4" target="_blank" rel="noopener">
-          <div class="yt-thumb"><img src="https://i.ytimg.com/vi/yQjKDwHLWS4/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yQjKDwHLWS4/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
-          <p class="yt-title">남자들의 로망 헤어스타일.. 긴생머리 그녀♥️</p>
-        </a>
-      </div>
-      <div class="cases-dots yt-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      <p class="yt-foot"><a class="yt-more" href="https://www.youtube.com/@%EC%9E%98%EC%83%9D%EB%B7%B0%EC%9E%85%EB%8B%88%EB%8B%A4/shorts" target="_blank" rel="noopener">유튜브 채널에서 더 보기 <span aria-hidden="true">→</span></a></p>
-    </div>
-  </div>
-</section>
-
 <!-- section14: menu -->
 <section id="menu" class="section14">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Menu &amp; Price</span>
       <h2 class="display">디어리 시술 메뉴</h2>
-      <p class="body">가격 정찰제로 운영합니다. 고민에 맞는 파트를 눌러 바로 확인해 보세요.</p>
+      <p class="body">가격 정찰제로 운영합니다.<br>고민에 맞는 파트를 눌러 바로 확인해 보세요.</p>
     </div>
     <nav class="seg" aria-label="메뉴 파트 바로가기">
       <a href="#menu-perm"><b>펌</b><small>26만 ~ 28만원</small></a>
@@ -1079,11 +1068,15 @@ body > .closing::after{
           <span class="addr-actions"><button type="button" class="btn btn-secondary btn-xs copy-addr" data-addr="서울 마포구 광성로4길 11-10, 2층"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>주소 복사</button><a class="btn btn-secondary btn-xs" href="https://map.naver.com/p/entry/place/2060084943" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>길찾기</a></span>
         </div>
         <dl class="info">
-          <dt>주소</dt><dd><strong>서울 마포구 광성로4길 11-10, 2층</strong><span class="cap">GS25 마포신수점 건물 2층 · (지번) 신수동 88-16</span></dd>
+          <dt>주소</dt><dd class="addr"><strong>서울 마포구 광성로4길 11-10, 2층</strong><span class="cap">GS25 마포신수점 건물 2층 · (지번) 신수동 88-16</span></dd>
           <dt>영업</dt><dd><strong>매주 화요일 휴무 · 22:00 종료</strong><span class="cap">예약제로 운영됩니다</span></dd>
           <dt>문의</dt><dd><strong><a href="tel:050714971253">0507-1497-1253</a></strong><span class="cap"><a href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener">카카오톡</a> · <a href="http://talk.naver.com/w8lqj2v?frm=mnmb" target="_blank" rel="noopener">네이버 톡톡</a>으로도 문의할 수 있어요</span></dd>
           <dt>편의</dt><dd class="amen"><span>무선 인터넷</span><span>대기공간</span><span>주차</span><span>반려동물 동반</span><span>제로페이</span><span><span class="nw">서울페이·온누리상품권</span></span></dd>
         </dl>
+        <div class="visit-map">
+          <div id="nmap" role="img" aria-label="디어리 위치 지도"></div>
+          <a class="visit-map-link" href="https://map.naver.com/p/entry/place/2060084943" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>네이버 지도</a>
+        </div>
         <h3 class="v-title">찾아오는 길</h3>
         <ul class="way">
           <li><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg></span><div><strong>6호선 대흥역 4번 출구</strong><p>경의선숲길을 따라 서강대역 방향으로 도보 6~8분</p></div></li>
@@ -1109,6 +1102,35 @@ body > .closing::after{
   </div>
 </section>
 
+<!-- youtube (after section19) -->
+<section id="youtube" class="section13 bg-soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">YouTube</span>
+      <h2 class="display">영상으로 보는 디어리</h2>
+      <p class="body">머릿결 관리 팁과 시술 이야기를 짧은 영상으로 만나 보세요.</p>
+    </div>
+    <div class="yt">
+      <div class="yt-row">
+        <a class="yt-card" href="https://www.youtube.com/shorts/p119RBzBBDs" target="_blank" rel="noopener">
+          <div class="yt-thumb"><img src="https://i.ytimg.com/vi/p119RBzBBDs/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/p119RBzBBDs/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
+          <p class="yt-title">머리 대충 말리면 곰팡이 생긴다고?!</p>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/HirtEN9LT9I" target="_blank" rel="noopener">
+          <div class="yt-thumb"><img src="https://i.ytimg.com/vi/HirtEN9LT9I/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HirtEN9LT9I/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
+          <p class="yt-title">😱여러분! 샴푸 제대로 알고 합시다 제발!</p>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/yQjKDwHLWS4" target="_blank" rel="noopener">
+          <div class="yt-thumb"><img src="https://i.ytimg.com/vi/yQjKDwHLWS4/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yQjKDwHLWS4/hq2.jpg'"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="yt-badge">Shorts</span></div>
+          <p class="yt-title">남자들의 로망 헤어스타일.. 긴생머리 그녀♥️</p>
+        </a>
+      </div>
+      <div class="cases-dots yt-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="yt-foot"><a class="yt-more" href="https://www.youtube.com/@%EC%9E%98%EC%83%9D%EB%B7%B0%EC%9E%85%EB%8B%88%EB%8B%A4/shorts" target="_blank" rel="noopener">유튜브 채널에서 더 보기 <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
 <!-- section20: gift -->
 <section id="gift" class="section20">
   <div class="wrap">
@@ -1118,8 +1140,8 @@ body > .closing::after{
       <h2 class="title">끝까지 봐 주셔서 감사해요.<br>숨은 혜택을 찾으셨어요.</h2>
       <p class="off">첫 방문 시술 <b>10% 할인</b></p>
       <ol class="gsteps">
-        <li><span class="k">1</span><div><strong>디어리 카카오톡 채널 추가</strong><p class="cap">채널을 추가하시면 이벤트와 예약 소식을 가장 먼저 받아 보실 수 있어요.</p><a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>채널 추가하기</a></div></li>
-        <li><span class="k">2</span><div><strong>예약할 때 “홈페이지 보고 왔어요”</strong><p class="cap">네이버 예약은 요청사항에, 카카오톡은 첫 메시지에 적어 주세요.</p></div></li>
+        <li><span class="k">1</span><div class="g-body"><strong>디어리 카카오톡 채널 추가</strong><p class="cap">채널을 추가하시면 이벤트와 예약 소식을 가장 먼저 받아 보실 수 있어요.</p></div><a class="g-kakao" href="https://pf.kakao.com/_nxgFBX" target="_blank" rel="noopener" aria-label="카카오톡 채널 추가하기"><img src="images/kakao-channel-add.png" alt="채널 추가" width="52" height="28"></a></li>
+        <li><span class="k">2</span><div class="g-body"><strong>예약할 때 “홈페이지 보고 왔어요”</strong><p class="cap">네이버 예약은 요청사항에, 카카오톡은 첫 메시지에 적어 주세요.</p></div></li>
       </ol>
       <p class="cap small">예약은 화면 아래 버튼이나 위의 <span class="nw">예약·문의에서</span> 할 수 있어요.<br>첫 방문 고객님 1회 · 채널 추가 후 예약 시 적용 · 자세한 조건은 예약 시 안내해 드립니다.</p>
     </div>
@@ -1318,6 +1340,72 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.seg a').forEach(function(a){
     a.addEventListener('click',function(){ var t=document.querySelector(a.getAttribute('href')); if(t) t.open=true; });
   });
+})();
+
+// visit map — Naver Dynamic Map
+(function(){
+  var box=document.getElementById('nmap');
+  if(!box) return;
+  var KEY='cdvnfg1kht';
+  var started=false, ready=false, map=null;
+  function pinHtml(){
+    return '<div class="nmap-pin"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M8 8.5 11 14l-1.2 5.5M16 8.5 13 14l1.2 5.5M11 14h2"/></svg></span><span class="name">디어리</span></div>';
+  }
+  function fit(){
+    if(!map) return;
+    var w=box.clientWidth, h=box.clientHeight;
+    if(w&&h) map.setSize(new naver.maps.Size(w,h));
+  }
+  function initMap(){
+    if(ready||!window.naver||!naver.maps) return;
+    ready=true;
+    var center=new naver.maps.LatLng(37.5494276,126.9379648);
+    map=new naver.maps.Map(box,{
+      center:center,
+      zoom:16,
+      minZoom:13,
+      maxZoom:19,
+      zoomControl:true,
+      zoomControlOptions:{position:naver.maps.Position.TOP_LEFT},
+      scrollWheel:false,
+      scaleControl:false,
+      mapDataControl:false,
+      logoControlOptions:{position:naver.maps.Position.BOTTOM_LEFT}
+    });
+    new naver.maps.Marker({
+      position:center,
+      map:map,
+      title:'디어리',
+      icon:{
+        content:pinHtml(),
+        size:new naver.maps.Size(88,62),
+        anchor:new naver.maps.Point(44,62)
+      }
+    });
+    setTimeout(fit,80);
+    setTimeout(fit,300);
+    window.addEventListener('resize',fit);
+  }
+  window.navermap_authFailure=function(){
+    box.innerHTML='<p style="padding:24px;text-align:center;color:#5c5854;font-size:14px">지도를 불러오지 못했어요. 도메인 등록을 확인해 주세요.</p>';
+  };
+  function boot(){
+    if(started) return; started=true;
+    if(window.naver&&naver.maps){ initMap(); return; }
+    var js=document.createElement('script');
+    js.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(KEY);
+    js.onload=function(){ initMap(); };
+    js.onerror=function(){
+      box.innerHTML='<p style="padding:24px;text-align:center;color:#5c5854;font-size:14px">네이버 지도를 불러오지 못했어요.</p>';
+    };
+    document.head.appendChild(js);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(ents){
+      if(ents.some(function(e){return e.isIntersecting})){ boot(); io.disconnect(); }
+    },{rootMargin:'240px'});
+    io.observe(box);
+  } else { boot(); }
 })();
 </script>
 </body>
