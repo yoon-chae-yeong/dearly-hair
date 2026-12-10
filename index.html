@@ -1451,6 +1451,7 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   }
   function kick(v){
     if(reduceMotion && v.closest('.closing-media')) return;
+    if(!v.paused && !v.ended) return;
     prep(v);
     function tryPlay(){
       var p=v.play();
@@ -1460,13 +1461,14 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
     else{
       v.addEventListener('loadeddata',tryPlay,{once:true});
       v.addEventListener('canplay',tryPlay,{once:true});
+      try{ v.load(); }catch(e){}
       tryPlay();
     }
   }
   function visible(el){
     var r=el.getBoundingClientRect();
     var vh=window.innerHeight||document.documentElement.clientHeight;
-    return r.bottom>48 && r.top<vh-48;
+    return r.bottom>24 && r.top<vh-24;
   }
   // observe section/case (absolute bg video often fails IO on the <video> itself)
   var items=vids.map(function(v){
@@ -1483,9 +1485,9 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
         for(var i=0;i<items.length;i++){ if(items[i].el===e.target){ it=items[i]; break; } }
         if(!it) return;
         if(e.isIntersecting) kick(it.v);
-        // keep playing once started — pause/resume while scrolling felt like a bounce near closing↔youtube
+        // no pause on leave — avoids bounce; video just keeps looping quietly
       });
-    },{threshold:0.15, rootMargin:'80px 0px'});
+    },{threshold:0.01, rootMargin:'200px 0px'});
     items.forEach(function(it){ io.observe(it.el); });
   } else {
     vids.forEach(kick);
@@ -1493,11 +1495,11 @@ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   kickVisible();
   window.addEventListener('pageshow',kickVisible);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) kickVisible(); });
-  function unlock(){
-    kickVisible();
-    window.removeEventListener('touchstart',unlock,{passive:true});
-  }
+  // unlock muted autoplay after first gesture (no pause/resume cycle)
+  function unlock(){ kickVisible(); }
   window.addEventListener('touchstart',unlock,{passive:true});
+  window.addEventListener('touchend',unlock,{passive:true});
+  window.addEventListener('scroll',function(){ kickVisible(); },{passive:true});
 })();
 
 // visit map — Naver Dynamic Map
