@@ -1220,7 +1220,10 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   function lockAppH(){
     var h=window.innerHeight||0;
     document.documentElement.style.setProperty('--app-h', h+'px');
-    var short=window.matchMedia('(max-width:768px)').matches && h>0 && h<=700;
+    // short = physically small phone (e.g. iPhone SE). Use screen height, not innerHeight,
+    // because innerHeight changes with the browser address bar and hid the floating bar at random.
+    var sh=Math.max(window.screen&&screen.height||0, window.screen&&screen.width||0);
+    var short=window.matchMedia('(max-width:768px)').matches && sh>0 && sh<=700;
     document.documentElement.classList.toggle('is-short', short);
   }
   lockAppH();
