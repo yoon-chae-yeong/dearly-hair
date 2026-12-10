@@ -100,6 +100,10 @@ section{padding:var(--s7) 0}
 .btn-primary:hover{background:#02b351}
 .btn-secondary,.btn-ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .btn-secondary:hover,.btn-ghost:hover{border-color:var(--ink)}
+.btn-kakao{background:var(--kakao);color:#191919;border-color:var(--kakao)}
+.btn-kakao:hover{background:#f5dc00;border-color:#f5dc00}
+.btn-kakao .kk{background:#191919}
+.btn-kakao .kk svg{fill:var(--kakao)}
 .btn-row{display:flex;flex-wrap:wrap;gap:var(--s1)}
 .nv{width:14px;height:14px;flex:none}
 .btn-secondary .nv{color:var(--accent)}
@@ -211,19 +215,32 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .step-note{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
 
 /* ---------- guarantee ---------- */
-.guarantee{--ink:var(--g-ink);--muted:var(--g-muted);--line:var(--g-line);--soft:var(--g-card);--bg:var(--g-card);background:var(--g-bg);color:#fff;border-radius:var(--r-panel);padding:var(--s6) var(--s5);display:grid;grid-template-columns:auto 1fr;gap:var(--s5);align-items:center}
-.badge{text-align:center;width:160px;height:160px;border-radius:50%;border:1px solid var(--g-line);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.badge strong{font-size:56px;font-weight:300;line-height:1}
-.badge small{font-size:11px;letter-spacing:.24em;color:var(--g-muted);margin-top:var(--s1)}
+.guarantee{--ink:var(--g-ink);--muted:var(--g-muted);--line:var(--g-line);--soft:var(--g-card);--bg:var(--g-card);position:relative;background:linear-gradient(160deg,#1a2823 0%,var(--g-bg) 45%,#14201c 100%);color:#fff;border-radius:var(--r-panel);padding:var(--s6) var(--s5);display:grid;grid-template-columns:auto 1fr;gap:var(--s5);align-items:center;border:1px solid rgba(212,195,161,.28);overflow:hidden;box-shadow:0 14px 36px rgba(10,16,14,.35),0 2px 0 rgba(212,195,161,.12);animation:guarantee-float 5s ease-in-out infinite;transition:box-shadow .35s ease,border-color .35s ease,transform .35s ease}
+.guarantee:hover{border-color:rgba(212,195,161,.45);box-shadow:0 22px 48px rgba(10,16,14,.42),0 0 0 1px rgba(212,195,161,.16);transform:translateY(-6px);animation-play-state:paused}
+.guarantee::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(212,195,161,.14),transparent 68%);top:-90px;left:-60px;pointer-events:none}
+.guarantee::after{content:"";position:absolute;top:0;left:0;width:42%;height:100%;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%);transform:translateX(-140%) skewX(-16deg);animation:guarantee-shine 4.8s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes guarantee-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes guarantee-shine{0%,55%{transform:translateX(-140%) skewX(-16deg)}85%,100%{transform:translateX(320%) skewX(-16deg)}}
+.badge{--seal:#d4c3a1;--seal-soft:rgba(212,195,161,.35);position:relative;z-index:1;text-align:center;width:172px;height:172px;border-radius:50%;border:1px solid var(--seal);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,#2a3a34 0%,#16211d 72%);box-shadow:0 0 0 1px rgba(212,195,161,.2),inset 0 0 0 6px #16211d,inset 0 0 0 7px var(--seal-soft),inset 0 0 0 11px #16211d,inset 0 0 0 12px rgba(212,195,161,.55),inset 0 18px 28px rgba(255,255,255,.04)}
+.badge::before,.badge::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--seal);opacity:.85}
+.badge::before{top:22px}
+.badge::after{bottom:22px}
+.badge strong{position:relative;font-size:52px;font-weight:200;line-height:1;letter-spacing:-.045em;background:linear-gradient(180deg,#f7f1e6 12%,#d4c3a1 55%,#b8a47e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge .badge-meta{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:8px;padding-top:8px}
+.badge .badge-meta::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--seal),transparent)}
+.badge .badge-meta span{font-size:9px;letter-spacing:.32em;color:#e6d8bc;font-weight:600}
+.guarantee-copy{position:relative;z-index:1;min-width:0}
 .guarantee .eyebrow{color:var(--g-mint)}
 .guarantee .btn-secondary{background:transparent}
 .guarantee .bi{background:var(--g-line)}
 .guarantee .display{margin-top:var(--s1)}
-.guarantee .lead{margin-top:var(--s2);font-size:18px;color:#e8e4df}
-.guarantee .lead b{color:#fff;font-weight:700}
-.guarantee .body{color:var(--g-muted);margin-top:var(--s1)}
-.guarantee .btn-row{margin-top:var(--s3)}
-.guarantee .cap{color:var(--g-muted);margin-top:var(--s3)}
+.guarantee .lead{margin-top:var(--s3);font-size:18px;color:#e8e4df;line-height:1.7}
+.guarantee .lead b{color:#fff;font-weight:700;background-image:linear-gradient(transparent 64%,rgba(159,208,196,.45) 64%)}
+.guarantee .body{color:var(--g-muted);margin-top:var(--s2);max-width:36em}
+.guarantee .btn-row{margin-top:var(--s4)}
+.guarantee .cap{color:rgba(179,194,188,.78);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(159,208,196,.16);font-size:12px;line-height:1.65}
+#style{padding-bottom:var(--s5)}
+#guarantee{padding-top:var(--s5)}
 
 /* ---------- before & after ---------- */
 .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
@@ -345,43 +362,45 @@ nav.gnb a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 /* ---------- faq ---------- */
 .faq-list{max-width:var(--text);margin:0 auto;border-top:1px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s3) 0;font-size:var(--fs-body);font-weight:600}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:14px 0;font-size:var(--fs-body);font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 .faq-more-wrap{max-width:var(--text);margin:var(--s3) auto 0;text-align:center}
-.faq-toggle{gap:10px}
+.faq-toggle{gap:8px;height:40px;padding:0 18px;font-size:14px}
 .chev-s{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .faq-toggle[aria-expanded="true"] .chev-s{transform:translateY(2px) rotate(-135deg)}
-.faq details p{padding:0 0 var(--s3);font-size:15px;color:var(--muted);line-height:1.75}
+.faq details p{padding:0 0 14px;font-size:15px;color:var(--muted);line-height:1.75}
 
 /* ---------- visit ---------- */
-.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start}
-.v-title{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em;padding-bottom:12px;border-bottom:1px solid var(--ink)}
-.v-title + *{margin-top:var(--s1)}
-.info + .v-title{margin-top:var(--s5)}
+.visit-grid{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start;max-width:640px;margin:0 auto}
+.v-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.v-head .v-title{padding-bottom:0;border-bottom:none;margin:0}
+.v-title{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.v-head + .info,.v-title + *{margin-top:6px}
+.info + .v-title{margin-top:var(--s3)}
 .info{display:grid;grid-template-columns:72px 1fr;column-gap:0}
-.info dt,.info dd{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
-.info dt{font-size:var(--fs-cap);color:var(--muted);font-weight:500;padding-top:calc(var(--s2) + 2px)}
-.info dd strong{display:block;font-size:16px;font-weight:600;line-height:1.5}
-.info dd .cap{display:block;margin-top:2px}
+.info dt,.info dd{padding:10px 0;border-bottom:1px solid var(--line)}
+.info dt{font-size:var(--fs-cap);color:var(--muted);font-weight:500;padding-top:12px}
+.info dd strong{display:block;font-size:15px;font-weight:600;line-height:1.45}
+.info dd .cap{display:block;margin-top:2px;font-size:13px}
 .info a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .info a:hover{text-decoration-color:currentColor}
-.addr-actions{display:flex;gap:var(--s1);margin-top:12px}
+.addr-actions{display:flex;gap:6px;flex:none}
 .btn-sm{height:40px;padding:0 14px;font-size:14px}
 .btn-sm svg{width:16px;height:16px}
+.btn-xs{height:30px;padding:0 10px;font-size:12px;gap:4px;border-radius:10px}
+.btn-xs svg,.btn-xs .nv{width:12px;height:12px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,8px);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .amen{display:flex;flex-wrap:wrap;gap:6px}
 .amen span{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink)}
-.way li{display:flex;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
-.w-ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.w-ic svg{width:20px;height:20px}
-.way strong{display:block;font-size:16px;font-weight:600;line-height:1.5}
-.way p{font-size:14px;color:var(--muted);margin-top:2px}
+.way li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.w-ic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.w-ic svg{width:18px;height:18px}
+.way strong{display:block;font-size:15px;font-weight:600;line-height:1.45}
+.way p{font-size:13px;color:var(--muted);margin-top:2px}
 .addr-actions .btn{margin-top:0;text-decoration:none}
-.visit-media .arch{max-width:460px}
-
 /* ---------- closing / gift ---------- */
 .closing{text-align:center}
 .closing .logo2{width:52px;margin:0 auto}
@@ -477,8 +496,19 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .step:nth-child(even) .step-media{order:0}
   .arch{max-width:none}
 
-  .guarantee{grid-template-columns:1fr;padding:var(--s5) var(--s3);gap:var(--s3)}
-  .badge{width:128px;height:128px}.badge strong{font-size:44px}
+  #style{padding-bottom:var(--s4)}
+  #guarantee{padding-top:var(--s4)}
+  .guarantee{grid-template-columns:1fr;justify-items:center;text-align:center;padding:var(--s5) var(--s3);gap:var(--s4)}
+  .guarantee::before{left:50%;transform:translateX(-50%);top:-120px}
+  .badge{width:136px;height:136px}
+  .badge strong{font-size:40px}
+  .badge::before,.badge::after{width:4px;height:4px;top:18px}
+  .badge::after{top:auto;bottom:18px}
+  .badge .badge-meta{margin-top:6px;padding-top:6px}
+  .badge .badge-meta span{letter-spacing:.24em;font-size:8px}
+  .guarantee-copy{text-align:left;width:100%}
+  .guarantee .body{margin-left:auto;margin-right:auto}
+  .guarantee .cap{text-align:left}
 
   .cases{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
   .cases::-webkit-scrollbar{display:none}
@@ -520,10 +550,10 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   .bcard .btn{grid-column:1 / -1;margin-top:var(--s2)}
   .notice{padding:20px}
 
-  .visit-grid{grid-template-columns:1fr;gap:var(--s4)}
-  .visit-media{order:-1}
+  .visit-grid{gap:var(--s4)}
   .gsteps .btn{width:100%}
-  .addr-actions .btn{flex:1}
+  .v-head{align-items:center;gap:8px}
+  .addr-actions{flex-wrap:wrap;justify-content:flex-end}
 
   .gift-box{padding:var(--s5) 20px var(--s3);border-radius:200px 200px var(--r-panel) var(--r-panel)}
 
@@ -560,12 +590,13 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
 .intro .display + .lead{margin-top:var(--s3)}
 .intro .lead{font-weight:500;color:#3a3632;letter-spacing:-.01em}
 .intro .lead b{font-weight:700;color:var(--ink)}
-.intro .intro-body{position:relative;margin-top:var(--s3);padding-top:var(--s3);font-size:15px;line-height:1.75;color:var(--muted)}
-.intro .intro-body::before{content:"";position:absolute;top:0;left:0;width:32px;height:1px;background:var(--line)}
+.intro-body{position:relative;margin-top:var(--s3);padding-top:var(--s3);font-size:15px;line-height:1.75;color:var(--muted)}
+.intro-body::before{content:"";position:absolute;top:0;left:0;width:32px;height:1px;background:var(--line)}
+.visit-note{max-width:36em;margin:0 auto var(--s4);text-align:center}
+.visit-note::before{left:50%;transform:translateX(-50%)}
 @media (max-width:768px){
   .intro .lead{font-size:16px}
-  .intro .intro-body{font-size:14.5px}
-  .intro .intro-body::before{left:50%;transform:translateX(-50%)}
+  .intro-body{font-size:14.5px}
 }
 </style>
 </head>
@@ -576,7 +607,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     <a class="logo" href="#" aria-label="Dearly for hair 홈"><img src="images/logo.png" alt="Dearly for hair"></a>
     <nav class="gnb" aria-label="페이지 바로가기">
       <div class="row">
-        <a href="#about">소개</a><a href="#story">고민</a><a href="#process">시술 과정</a><a href="#guarantee">20일 보증</a><a href="#style">시술 사례</a><a href="#review">후기</a><a href="#menu"><span class="nw">메뉴·가격</span></a><a href="#booking">예약</a><a href="#faq">FAQ</a><a href="#visit">오시는 길</a>
+        <a href="#about">소개</a><a href="#process">시술 과정</a><a href="#style">시술 사례</a><a href="#menu"><span class="nw">메뉴·가격</span></a><a href="#booking">예약</a><a href="#visit">오시는 길</a>
       </div>
     </nav>
     <a class="btn btn-primary top-cta" href="https://m.booking.naver.com/booking/13/bizes/1709121" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>예약하기</a>
@@ -603,16 +634,15 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
         <a class="pin" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>마포 프라이빗 헤어클리닉 · 대흥역 6분</a>
         <h1 class="display">부스스함은 잠재우고,<br>꺼진 볼륨은 채우고.</h1>
         <p class="lead">승무원들이 쉬는 날 몰래 찾는<br>비밀의 헤어클리닉, <b>디어리</b>.</p>
-        <p class="body intro-body">마포 경의선숲길, <span class="nw">나무 사이에 숨은 작은 집.</span> <span class="nw">문을 열면</span> <span class="nw">동화 속</span> <span class="nw">비밀의 정원처럼</span> <span class="nw">오롯이 당신만을 위한</span> <span class="nw">시간이 시작됩니다.</span></p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/1709121" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>네이버 예약하기</a>
           <a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>카카오톡 예약</a>
         </div>
       </div>
       <ul class="quotes" aria-label="방문 고객이 남긴 변화">
-        <li class="quote">“태어나서 이런 머릿결 처음 가져봐요”<span class="cap">염색 · 클리닉 고객</span></li>
-        <li class="quote">“모발이 이전보다 찰랑거리게 바뀌었어요”<span class="cap">모발 케어 고객</span></li>
-        <li class="quote">“두피도 모발도 오랜만에 숨 쉬는 기분”<span class="cap">헤드스파 고객</span></li>
+        <li class="quote">“태어나서 <span class="mark">이런 머릿결 처음 가져봐요</span>”<span class="cap">염색 · 클리닉 고객</span></li>
+        <li class="quote">“모발이 이전보다 <span class="mark">찰랑거리게 바뀌었어요</span>”<span class="cap">모발 케어 고객</span></li>
+        <li class="quote">“두피도 모발도 오랜만에 <span class="mark">숨 쉬는 기분</span>”<span class="cap">헤드스파 고객</span></li>
       </ul>
     </div>
     <a class="hint" href="#gift"><span class="tag">중요</span><span class="txt">끝까지 보시면 <b>숨은 혜택</b>이 있어요</span><span class="arr"><span class="arr-t">혜택 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
@@ -727,26 +757,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
   </div>
 </section>
 
-<!-- GUARANTEE -->
-<section id="guarantee">
-  <div class="wrap">
-    <div class="guarantee">
-      <div class="badge" aria-hidden="true"><strong>20</strong><small>DAYS GUARANTEE</small></div>
-      <div>
-        <span class="eyebrow">Our guarantee</span>
-        <h2 class="display">디어리는 20일간 보증합니다</h2>
-        <p class="lead">시술 후 불편한 부분이 있으시면 <b>100% 무료로 재시술</b>해 드립니다.</p>
-        <p class="body">시술일로부터 20일 안에 카카오톡이나 전화로 편하게 말씀해 주세요. 사소한 불편함이라도 괜찮습니다.</p>
-        <div class="btn-row hide-m">
-          <a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>카카오톡으로 말씀하기</a>
-          <a class="btn btn-secondary" href="tel:050714971253"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>전화하기</a>
-        </div>
-        <p class="cap">같은 시술 안에서의 컬 · 컬러 · 볼륨 조정은 보증해 드립니다. 단순 변심으로 시술 종류 자체를 바꾸시거나 다른 스타일로 완전히 바꾸시는 경우는 보증 대상에서 제외됩니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CHAPTER 04 -->
 <div class="chapter">
   <div class="num" aria-hidden="true">04</div>
@@ -801,6 +811,29 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     </div>
     <div class="cases-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     <p class="cap disclaimer">실제 디어리 시술 <span class="nw">사진·영상입니다</span>. 결과는 모발 상태에 따라 개인차가 있을 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee">
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="badge" aria-hidden="true">
+        <strong>20</strong>
+        <div class="badge-meta"><span>DAYS</span><span>GUARANTEE</span></div>
+      </div>
+      <div class="guarantee-copy">
+        <span class="eyebrow">Our guarantee</span>
+        <h2 class="display">디어리는 20일간 보증합니다</h2>
+        <p class="lead">시술 후 불편한 부분이 있으시면 <b>100% 무료로 재시술</b>해 드립니다.</p>
+        <p class="body">시술일로부터 20일 안에 카카오톡이나 전화로 편하게 말씀해 주세요. 사소한 불편함이라도 괜찮습니다.</p>
+        <div class="btn-row hide-m">
+          <a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>카카오톡으로 말씀하기</a>
+          <a class="btn btn-secondary" href="tel:050714971253"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>전화하기</a>
+        </div>
+        <p class="cap">같은 시술 안에서의 컬 · 컬러 · 볼륨 조정은 보증해 드립니다. 단순 변심으로 시술 종류 자체를 바꾸시거나 다른 스타일로 완전히 바꾸시는 경우는 보증 대상에서 제외됩니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -939,7 +972,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
     </div>
     <div class="bgrid">
       <div class="bcard main"><div class="ic n">N</div><h3 class="title">네이버 예약</h3><p class="body">원하는 날짜와 시간을 바로 확인하고 예약할 수 있어요. 가장 빠르고 편한 방법이에요.</p><a class="btn btn-primary" href="https://m.booking.naver.com/booking/13/bizes/1709121" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>네이버 예약하기</a></div>
-      <div class="bcard"><div class="ic k"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></div><h3 class="title">카카오톡 예약</h3><p class="body">원하시는 날짜와 시술을 남겨 주시면 확인하는 대로 연락드려 예약을 잡아 드려요.</p><a class="btn btn-secondary" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener">카카오톡 예약하기</a></div>
+      <div class="bcard"><div class="ic k"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></div><h3 class="title">카카오톡 예약</h3><p class="body">원하시는 날짜와 시술을 남겨 주시면 확인하는 대로 연락드려 예약을 잡아 드려요.</p><a class="btn btn-kakao" href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener"><span class="kk"><svg viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></span>카카오톡 예약하기</a></div>
       <div class="bcard"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><h3 class="title">전화</h3><p class="body">네이버 예약 시간 외를 원하시면 전화 주세요. 시술 중에는 받지 못할 수 있어요.</p><a class="btn btn-secondary" href="tel:050714971253"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>0507-1497-1253</a></div>
       <div class="bcard"><div class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3 class="title">네이버 톡톡</h3><p class="body">시술 전에 궁금한 점이 있다면 메시지로 편하게 남겨 주세요.</p><a class="btn btn-secondary" href="http://talk.naver.com/w8lqj2v?frm=mnmb" target="_blank" rel="noopener">톡톡 문의하기</a></div>
     </div>
@@ -968,14 +1001,14 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
       <details><summary>디어리는 어디에 있나요?</summary><p>서울 마포구 광성로4길 11-10, GS25 마포신수점 건물 2층입니다. 대흥역 4번 출구에서 도보 약 6~8분, 서강대역 1번 출구에서 도보 약 7~9분 거리입니다.</p></details>
       <details><summary>주차가 가능한가요?</summary><p>매장 옆 신수노외공영주차장을 이용하시면 최대 3시간 주차비를 지원해 드립니다. 주차장이 협소하니 가급적 대중교통을 이용해 주세요.</p></details>
       <details><summary>1인 미용실인가요?</summary><p>네, 대표원장이 프라이빗 룸에서 처음부터 끝까지 직접 시술합니다. 동반 방문 시에도 같은 룸에 함께 입실하실 수 없습니다.</p></details>
-      <details class="faq-more" hidden><summary>룸은 어떻게 선택하나요?</summary><p>네이버 예약 시 숲길뷰 릴렉스룸과 넷플릭스 릴렉스룸 중 원하시는 룸을 선택해 예약하실 수 있습니다.</p></details>
-      <details class="faq-more" hidden><summary>오랫동안 머릿결 고민이 있었는데, 저도 좋아질 수 있을까요?</summary><p>상담에서 현재 모발 상태와 지난 시술 이력, 평소 관리 습관을 함께 살핀 뒤 맞는 방향을 제안해 드립니다. 결과는 모발 상태에 따라 개인차가 있을 수 있습니다.</p></details>
-      <details class="faq-more" hidden><summary>이전 미용실에서 머리가 상해서 맡기기가 불안해요.</summary><p>그때의 경험부터 편하게 말씀해 주세요. 시술 이력을 살펴 지금 모발에 맞는 것만 권해 드리며, 상담만 받아보셔도 괜찮습니다.</p></details>
+      <details><summary>룸은 어떻게 선택하나요?</summary><p>네이버 예약 시 숲길뷰 릴렉스룸과 넷플릭스 릴렉스룸 중 원하시는 룸을 선택해 예약하실 수 있습니다.</p></details>
+      <details><summary>오랫동안 머릿결 고민이 있었는데, 저도 좋아질 수 있을까요?</summary><p>상담에서 현재 모발 상태와 지난 시술 이력, 평소 관리 습관을 함께 살핀 뒤 맞는 방향을 제안해 드립니다. 결과는 모발 상태에 따라 개인차가 있을 수 있습니다.</p></details>
+      <details><summary>이전 미용실에서 머리가 상해서 맡기기가 불안해요.</summary><p>그때의 경험부터 편하게 말씀해 주세요. 시술 이력을 살펴 지금 모발에 맞는 것만 권해 드리며, 상담만 받아보셔도 괜찮습니다.</p></details>
       <details class="faq-more" hidden><summary>반려견과 함께 방문해도 되나요?</summary><p>네, 가능합니다. 예약 메모란에 미리 남겨 주시고 펫티켓을 지켜 주세요.</p></details>
       <details class="faq-more" hidden><summary>예약 시간에 늦으면 어떻게 되나요?</summary><p>다음 예약 고객님을 위해 시술 시간이 조정(단축)될 수 있습니다.</p></details>
       <details class="faq-more" hidden><summary>휴무일과 예약 방법은?</summary><p>매주 화요일 정기휴무이며 22:00에 영업을 종료합니다. 네이버 예약, 카카오톡, 전화로 예약하실 수 있습니다.</p></details>
     </div>
-    <div class="faq-more-wrap"><button type="button" class="btn btn-secondary faq-toggle" aria-expanded="false">질문 6개 더 보기<span class="chev-s" aria-hidden="true"></span></button></div>
+    <div class="faq-more-wrap"><button type="button" class="btn btn-secondary faq-toggle" aria-expanded="false">더 보기<span class="chev-s" aria-hidden="true"></span></button></div>
   </div>
 </section>
 
@@ -986,12 +1019,15 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
       <span class="eyebrow">Visit</span>
       <h2 class="display">오시는 길</h2>
     </div>
+    <p class="body intro-body visit-note">마포 경의선숲길, <span class="nw">나무 사이에 숨은 작은 집.</span> <span class="nw">문을 열면</span> <span class="nw">동화 속</span> <span class="nw">비밀의 정원처럼</span> <span class="nw">오롯이 당신만을 위한</span> <span class="nw">시간이 시작됩니다.</span></p>
     <div class="visit-grid">
-      <div >
-        <h3 class="v-title">매장 정보</h3>
+      <div>
+        <div class="v-head">
+          <h3 class="v-title">매장 정보</h3>
+          <span class="addr-actions"><button type="button" class="btn btn-secondary btn-xs copy-addr" data-addr="서울 마포구 광성로4길 11-10, 2층"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>주소 복사</button><a class="btn btn-secondary btn-xs" href="https://map.naver.com/p/entry/place/2060084943" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>길찾기</a></span>
+        </div>
         <dl class="info">
-          <dt>주소</dt><dd><strong>서울 마포구 광성로4길 11-10, 2층</strong><span class="cap">GS25 마포신수점 건물 2층 · (지번) 신수동 88-16</span>
-            <span class="addr-actions"><button type="button" class="btn btn-secondary btn-sm copy-addr" data-addr="서울 마포구 광성로4길 11-10, 2층"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>주소 복사</button><a class="btn btn-secondary btn-sm" href="https://map.naver.com/p/entry/place/2060084943" target="_blank" rel="noopener"><svg class="nv" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h4.6l4.8 6.9V3H17v14h-4.6L7.6 10.1V17H3z"/></svg>길찾기</a></span></dd>
+          <dt>주소</dt><dd><strong>서울 마포구 광성로4길 11-10, 2층</strong><span class="cap">GS25 마포신수점 건물 2층 · (지번) 신수동 88-16</span></dd>
           <dt>영업</dt><dd><strong>매주 화요일 휴무 · 22:00 종료</strong><span class="cap">예약제로 운영됩니다</span></dd>
           <dt>문의</dt><dd><strong><a href="tel:050714971253">0507-1497-1253</a></strong><span class="cap"><a href="https://pf.kakao.com/_nxgFBX/chat" target="_blank" rel="noopener">카카오톡</a> · <a href="http://talk.naver.com/w8lqj2v?frm=mnmb" target="_blank" rel="noopener">네이버 톡톡</a>으로도 문의할 수 있어요</span></dd>
           <dt>편의</dt><dd class="amen"><span>무선 인터넷</span><span>대기공간</span><span>주차</span><span>반려동물 동반</span><span>제로페이</span><span><span class="nw">서울페이·온누리상품권</span></span></dd>
@@ -1004,7 +1040,6 @@ footer{border-top:1px solid var(--line);padding:var(--s5) var(--s3)}
           <li><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><div><strong>신수노외공영주차장 (매장 옆)</strong><p>최대 3시간 주차비 지원 · 자리가 적어 대중교통을 권해요</p></div></li>
         </ul>
       </div>
-      <div class="visit-media"><div class="ph arch"><img src="images/visit.jpg" alt="디어리 창밖으로 보이는 경의선숲길" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -1186,7 +1221,7 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var open=btn.getAttribute('aria-expanded')==='true';
     more.forEach(function(d){d.hidden=open; if(open) d.open=false});
     btn.setAttribute('aria-expanded',String(!open));
-    btn.firstChild.nodeValue=open?'질문 '+more.length+'개 더 보기':'접기';
+    btn.firstChild.nodeValue=open?'더 보기':'접기';
   });
 })();
 
